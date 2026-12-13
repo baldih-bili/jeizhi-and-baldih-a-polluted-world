@@ -1,0 +1,120 @@
+{
+  "_comment": "局域网联机（LAN）配置。第一阶段：昵称与大厅；第二阶段：UDP 发现 / Ping / 密码 / 准备界面。改这里不用改代码。",
+  "discovery": {
+    "_comment": "UDP 广播发现。房主每 announce_interval 秒向 broadcast_addr:port 发一次房间公告；客户端监听同一端口。room_timeout 秒内没收到公告的房间从列表移除。",
+    "port": 50020,
+    "broadcast_addr": "255.255.255.255",
+    "announce_interval": 1.0,
+    "room_timeout": 4.0,
+    "ping_interval": 1.5,
+    "magic": "HELIOS9-LAN"
+  },
+  "room": {
+    "_comment": "TCP 房间服务。max_players 含房主自身（最多 8 人）；两个输入框的长度上限用于 UI 截断与协议校验。",
+    "port": 50021,
+    "max_players": 8,
+    "room_name_max": 16,
+    "nickname_max": 12,
+    "password_max": 12,
+    "default_room_name": "渡鸦的房间"
+  },
+  "net": {
+    "_comment": "网络层参数。socket_timeout 只作用于连接建立；收发全部在独立线程，主线程只轮询收件箱，不阻塞渲染。",
+    "socket_timeout": 4.0,
+    "recv_buffer": 16384,
+    "inbox_max": 512,
+    "heartbeat_interval": 2.0,
+    "heartbeat_timeout": 8.0,
+    "countdown": 3.0,
+    "_comment_countdown": "开局倒计时秒数（3 秒，够看清队形就直接开打）。收齐所有 Ready_To_Play 后由房主下发，各端本地倒数。"
+  },
+  "sync": {
+    "_comment": "第四阶段对局内同步。高低频分离：input_hz / snapshot_hz 是高频包（坐标朝向），vitals_hz 只发变化过的血量弹药。interp_rate 越大远端越跟手但越容易抖，snap_distance 之外直接瞬移（防开局/换区拖影）。",
+    "input_hz": 20,
+    "snapshot_hz": 15,
+    "vitals_hz": 4,
+    "interp_rate": 14.0,
+    "snap_distance": 420.0,
+    "enemy_sync_radius": 1900.0,
+    "max_enemies": 72,
+    "max_items": 90,
+    "event_queue": 64,
+    "world_resync": 6.0,
+    "follow_host_region": true,
+    "edge_margin": 58,
+    "name_max_alpha": 235
+  },
+  "chat": {
+    "_comment": "联机聊天。max_chars 单条最大字数（房主端会再截一次）；history 本机保留条数；hold 秒后开始淡出、fade 秒淡完（打开输入框时不淡出）；max_lines 屏幕上最多显示几行。",
+    "max_chars": 60,
+    "history": 40,
+    "hold": 16.0,
+    "fade": 3.5,
+    "max_lines": 9
+  },
+  "colors": {
+    "_comment": "八名玩家的专属标识色（地面箭头 / 屏幕边缘追踪 / 顶部状态面板共用）。",
+    "p1": [
+      228,
+      74,
+      74
+    ],
+    "p2": [
+      78,
+      138,
+      232
+    ],
+    "p3": [
+      92,
+      196,
+      112
+    ],
+    "p4": [
+      232,
+      188,
+      74
+    ],
+    "p5": [
+      198,
+      116,
+      232
+    ],
+    "p6": [
+      232,
+      120,
+      180
+    ],
+    "p7": [
+      92,
+      206,
+      212
+    ],
+    "p8": [
+      238,
+      160,
+      92
+    ]
+  },
+  "match": {
+    "_comment": "对局流程。warmup_region 是准备阶段的集结区（空场 PvP，可互相伤害、死亡后在场中复活）；difficulty 是**房主默认难度**，可在房间设置里改：easy=任一人到达出口即全队前进 / normal=过半 / hard=全员。death_policy 是**正式推进阶段阵亡后怎么处理**（房主可在房间设置里改）：respawn=本图出生点复活（等 respawn_delay 秒）/ next_region=不立刻复活，等全队进入下一张地图时在新的出生点归队。allow_mid_join 允许对局中从局域网列表中途加入（加入房主当前所在的地图）。respawn_delay 也是集结区阵亡后的复活等待秒数。",
+    "warmup_region": "arena",
+    "first_region": "pipe_entrance",
+    "difficulty": "easy",
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "death_policy": "respawn",
+    "death_policies": [
+      "respawn",
+      "next_region"
+    ],
+    "allow_mid_join": true,
+    "respawn_delay": 3.0,
+    "respawn_invuln": 1.5,
+    "next_region_timeout": 90.0,
+    "pvp_damage_scale": 1.0,
+    "puzzle_busy_radius": 90.0
+  }
+}
