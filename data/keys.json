@@ -1,0 +1,147 @@
+{
+  "_comment": "按键绑定（全部配置化，代码不硬编码）。value 为按键名数组，可绑定多个键；键名使用 pygame 的 key name（如 escape / return / space / a / 1 / f3）。 drop_item：背包里丢弃光标所在格的物品（按住 Shift 丢整叠）；use_all：背包里把光标所在格整叠一次用完；upgrade_all：数值优化面板一键升级（按背包废料升到升不动）；weapon_0 是第 10 把枪。",
+  "actions": {
+    "pause": [
+      "escape",
+      "p"
+    ],
+    "interact": [
+      "e"
+    ],
+    "reload": [
+      "r"
+    ],
+    "scan": [
+      "q"
+    ],
+    "inventory": [
+      "i"
+    ],
+    "journal": [
+      "j"
+    ],
+    "map": [
+      "m"
+    ],
+    "pda": [
+      "n"
+    ],
+    "shop": [
+      "b"
+    ],
+    "optimize": [
+      "u"
+    ],
+    "settings": [
+      "f2"
+    ],
+    "update_prompt": [
+      "u"
+    ],
+    "weapon_1": [
+      "1"
+    ],
+    "weapon_2": [
+      "2"
+    ],
+    "weapon_3": [
+      "3"
+    ],
+    "weapon_4": [
+      "4"
+    ],
+    "weapon_5": [
+      "5"
+    ],
+    "weapon_6": [
+      "6"
+    ],
+    "weapon_7": [
+      "7"
+    ],
+    "weapon_8": [
+      "8"
+    ],
+    "weapon_9": [
+      "9"
+    ],
+    "weapon_0": [
+      "0"
+    ],
+    "use_all": [
+      "f"
+    ],
+    "upgrade_all": [
+      "f"
+    ],
+    "minimap_zoom": [
+      "z"
+    ],
+    "reactor_status": [
+      "k"
+    ],
+    "debug": [
+      "f3"
+    ],
+    "debug_log": [
+      "f8"
+    ],
+    "hot_reload": [
+      "f5"
+    ],
+    "quicksave": [
+      "f11"
+    ],
+    "quickload": [
+      "f10"
+    ],
+    "meltdown_debug": [
+      "f7"
+    ],
+    "drop_item": [
+      "x"
+    ],
+    "confirm": [
+      "return",
+      "space"
+    ],
+    "cancel": [
+      "escape"
+    ],
+    "delete_save": [
+      "delete"
+    ],
+    "menu_up": [
+      "w",
+      "up"
+    ],
+    "menu_down": [
+      "s",
+      "down"
+    ],
+    "menu_left": [
+      "a",
+      "left"
+    ],
+    "chat": [
+      "t"
+    ],
+    "debug_console": [
+      "/"
+    ],
+    "menu_right": [
+      "d",
+      "right"
+    ],
+    "simulate_hit": [
+      "y"
+    ],
+    "intro_debug": [
+      "f9"
+    ]
+  },
+  "mouse": {
+    "weapon_wheel_up": "prev",
+    "weapon_wheel_down": "next"
+  }
+}
