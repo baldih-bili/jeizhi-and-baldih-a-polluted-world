@@ -1,0 +1,222 @@
+{
+  "_comment": "贴图清单（由 tools/generate_tiles.py 生成）。id 供 Tilemap 数据引用；layer 对应分层渲染；emissive 供引擎叠加发光/闪烁。",
+  "tile_size": [
+    32,
+    64
+  ],
+  "layers": [
+    "ground",
+    "decal",
+    "object"
+  ],
+  "tiles": [
+    {
+      "id": 1,
+      "key": "floor_concrete",
+      "name": "混凝土裂缝",
+      "layer": "ground",
+      "solid": false,
+      "file": "floor_concrete.png"
+    },
+    {
+      "id": 2,
+      "key": "floor_metal",
+      "name": "锈蚀金属板",
+      "layer": "ground",
+      "solid": false,
+      "file": "floor_metal.png"
+    },
+    {
+      "id": 3,
+      "key": "floor_sand",
+      "name": "辐射沙地",
+      "layer": "ground",
+      "solid": false,
+      "file": "floor_sand.png"
+    },
+    {
+      "id": 4,
+      "key": "floor_pipes",
+      "name": "管道网",
+      "layer": "ground",
+      "solid": false,
+      "file": "floor_pipes.png"
+    },
+    {
+      "id": 5,
+      "key": "wall_concrete",
+      "name": "厚重混凝土",
+      "layer": "wall",
+      "solid": true,
+      "file": "wall_concrete.png"
+    },
+    {
+      "id": 6,
+      "key": "wall_rust",
+      "name": "生锈管道墙",
+      "layer": "wall",
+      "solid": true,
+      "file": "wall_rust.png"
+    },
+    {
+      "id": 7,
+      "key": "wall_glass",
+      "name": "玻璃碎裂",
+      "layer": "wall",
+      "solid": true,
+      "file": "wall_glass.png"
+    },
+    {
+      "id": 8,
+      "key": "decal_ooze",
+      "name": "泄漏废液池",
+      "layer": "decal",
+      "solid": false,
+      "file": "decal_ooze.png"
+    },
+    {
+      "id": 9,
+      "key": "decal_vines",
+      "name": "变异藤蔓",
+      "layer": "decal",
+      "solid": false,
+      "file": "decal_vines.png"
+    },
+    {
+      "id": 10,
+      "key": "obj_barrel",
+      "name": "辐射桶(发绿光)",
+      "layer": "object",
+      "solid": false,
+      "file": "obj_barrel.png",
+      "emissive": {
+        "color": [
+          96,
+          214,
+          120
+        ],
+        "mode": "pulse",
+        "pulse_hz": 0.9,
+        "alpha": 88
+      }
+    },
+    {
+      "id": 11,
+      "key": "obj_terminal",
+      "name": "破损终端(闪烁屏)",
+      "layer": "object",
+      "solid": false,
+      "file": "obj_terminal.png",
+      "emissive": {
+        "color": [
+          90,
+          220,
+          140
+        ],
+        "mode": "flicker",
+        "pulse_hz": 5.5,
+        "alpha": 96
+      }
+    },
+    {
+      "id": 12,
+      "key": "door_security",
+      "name": "安全门",
+      "layer": "door",
+      "solid": false,
+      "file": "door_security.png"
+    },
+    {
+      "id": 13,
+      "key": "door_pipe",
+      "name": "管道舱门",
+      "layer": "door",
+      "solid": false,
+      "file": "door_pipe.png"
+    },
+    {
+      "id": 14,
+      "key": "decal_crack",
+      "name": "地板裂缝",
+      "layer": "decal",
+      "solid": false,
+      "file": "decal_crack.png"
+    },
+    {
+      "id": 15,
+      "key": "decal_blood",
+      "name": "血迹",
+      "layer": "decal",
+      "solid": false,
+      "file": "decal_blood.png"
+    },
+    {
+      "id": 16,
+      "key": "decal_rust",
+      "name": "锈迹",
+      "layer": "decal",
+      "solid": false,
+      "file": "decal_rust.png"
+    },
+    {
+      "id": 17,
+      "key": "decal_paper",
+      "name": "碎纸片",
+      "layer": "decal",
+      "solid": false,
+      "file": "decal_paper.png"
+    },
+    {
+      "id": 18,
+      "key": "obj_vent",
+      "name": "通风管",
+      "layer": "object",
+      "solid": false,
+      "file": "obj_vent.png"
+    },
+    {
+      "id": 19,
+      "key": "obj_lamp",
+      "name": "应急灯",
+      "layer": "object",
+      "solid": false,
+      "file": "obj_lamp.png",
+      "emissive": {
+        "color": [
+          240,
+          120,
+          60
+        ],
+        "mode": "flicker",
+        "pulse_hz": 7.0,
+        "alpha": 78
+      }
+    },
+    {
+      "id": 20,
+      "key": "wall_graffiti",
+      "name": "涂鸦墙",
+      "layer": "wall",
+      "solid": true,
+      "file": "wall_graffiti.png"
+    },
+    {
+      "id": 21,
+      "key": "water_contaminated",
+      "name": "核污染水(发光)",
+      "layer": "ground",
+      "solid": false,
+      "file": "water_contaminated.png",
+      "emissive": {
+        "color": [
+          70,
+          190,
+          150
+        ],
+        "mode": "pulse",
+        "pulse_hz": 0.7,
+        "alpha": 74
+      }
+    }
+  ]
+}
