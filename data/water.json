@@ -1,0 +1,13 @@
+{
+  "_comment": "核污染水地形：仅少数与水相关的区域生成**笔直水渠**（与主走廊平行、宽度固定）与**规则矩形水槽**（贴在房间中心）。涉水（脚下为水面）持续增加污染值；水面发光脉动。",
+  "contamination_per_second": 14.0,
+  "_regions_comment": "出现核污染水的区域 id（只保留与水渠/管道/废料直接相关的三处，其余区域无积水）。",
+  "regions": ["pipe_entrance", "coolant_channel", "waste_storage"],
+  "channel": {
+    "_comment": "沿主走廊平行方向的一条笔直水渠：half_width=渠宽(格)，从走廊向下一侧偏移。",
+    "half_width": 2
+  },
+  "door_clear": 3,
+  "_door_clear_comment": "出入口周围多少格内不生成水，避免门被水淹没。",
+  "color": [70, 190, 150]
+}
