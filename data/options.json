@@ -1,0 +1,13 @@
+{
+  "_comment": "设置界面选项定义（全部配置化）。kind: float(连续) / choice(枚举) / bool(开关)。值存于 data/player_config.json 的 options 块。",
+  "options": [
+    { "id": "mouse_sensitivity", "label": "鼠标灵敏度", "kind": "float", "min": 5.0,  "max": 60.0, "step": 1.0,  "unit": "" },
+    { "id": "move_speed_mult",   "label": "移动速度",   "kind": "float", "min": 0.5,  "max": 2.0,  "step": 0.1,  "unit": "x" },
+    { "id": "camera_zoom",       "label": "镜头缩放",   "kind": "float", "min": 1.0,  "max": 2.4,  "step": 0.1,  "unit": "x" },
+    { "id": "master_volume",     "label": "主音量",     "kind": "float", "min": 0.0,  "max": 1.0,  "step": 0.05, "unit": "" },
+    { "id": "bgm_volume",        "label": "音乐音量",   "kind": "float", "min": 0.0,  "max": 1.0,  "step": 0.05, "unit": "" },
+    { "id": "sfx_volume",        "label": "音效音量",   "kind": "float", "min": 0.0,  "max": 1.0,  "step": 0.05, "unit": "" },
+    { "id": "quality",           "label": "画质",       "kind": "choice", "choices": ["low", "medium", "high"] },
+    { "id": "show_log",          "label": "显示运行日志", "kind": "bool", "hint": "F8" }
+  ]
+}
