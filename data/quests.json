@@ -1,0 +1,55 @@
+{
+  "_comment": "任务日志（M11）。主线任务常驻激活；支线在满足 activate_on 条件后激活。目标类型：region(抵达区域)/boss(击败Boss)/puzzle(解开某类机关)/flag(获得剧情情报)/item(持有物品)/reactor(完成关闭序列)/bosses_all(清空全部Boss)。全部为虚构科幻设定。",
+  "quests": [
+    {
+      "id": "main_shutdown",
+      "name": "关闭RBMK-4号机组",
+      "type": "main",
+      "desc": "沿管道深入反应堆核心，恢复供电并完成关闭序列。",
+      "active_from_start": true,
+      "objectives": [
+        { "id": "reach_coolant",   "text": "抵达冷却水渠",       "type": "region",  "region": "coolant_channel" },
+        { "id": "solve_valve",     "text": "开启冷却管道阀门",   "type": "puzzle",  "puzzle_type": "valve" },
+        { "id": "kill_turbine",    "text": "击败涡轮藤蔓",       "type": "boss",    "boss": "turbine_vine" },
+        { "id": "solve_circuit",   "text": "恢复变电站供电回路", "type": "puzzle",  "puzzle_type": "circuit" },
+        { "id": "kill_spore",      "text": "击败孢子母体",       "type": "boss",    "boss": "spore_mother" },
+        { "id": "reach_ring",      "text": "抵达反应堆外围环廊", "type": "region",  "region": "reactor_ring" },
+        { "id": "kill_behemoth",   "text": "击败辐射巨兽",       "type": "boss",    "boss": "radiation_behemoth" },
+        { "id": "shutdown_reactor","text": "完成反应堆关闭序列", "type": "reactor" }
+      ]
+    },
+    {
+      "id": "side_medical",
+      "name": "艾拉的托付",
+      "type": "side",
+      "desc": "医疗官艾拉想知道外面是否还有活着的人。去找维克多确认。",
+      "activate_on": { "flag": "ella_trust" },
+      "objectives": [
+        { "id": "hear_ella",   "text": "获得艾拉的信任",   "type": "flag", "flag": "ella_trust" },
+        { "id": "meet_victor", "text": "与维克多确认生还者", "type": "flag", "flag": "victor_trust" }
+      ]
+    },
+    {
+      "id": "side_code",
+      "name": "老陈的阀门密码",
+      "type": "side",
+      "desc": "维修工老陈记得主控室的门禁密码。找到并使用它。",
+      "activate_on": { "region": "maintenance_tunnels" },
+      "objectives": [
+        { "id": "get_code",     "text": "从老陈处获得密码", "type": "flag", "flag": "knows_reactor_code" },
+        { "id": "use_keypad",   "text": "用密码开启门禁",   "type": "puzzle", "puzzle_type": "keypad" }
+      ]
+    },
+    {
+      "id": "side_scholar",
+      "name": "丽贝卡的记录",
+      "type": "side",
+      "desc": "植物学家丽贝卡想把变异孢子的记录带出去。带上她的研究样本。",
+      "activate_on": { "region": "greenhouse_dome" },
+      "objectives": [
+        { "id": "meet_rebecca", "text": "获得丽贝卡的信任", "type": "flag", "flag": "rebecca_trust" },
+        { "id": "remember",     "text": "记住净化者线索",   "type": "flag", "flag": "knows_purifier_weapon" }
+      ]
+    }
+  ]
+}
