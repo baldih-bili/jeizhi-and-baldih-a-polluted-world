@@ -1,0 +1,55 @@
+{
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "title": "RBMK显示屏 · 临界值班",
+    "fps": 60,
+    "_comment": "fullscreen/scaled 桌面默认关闭；Android 构建会强制 SCALED|FULLSCREEN。touch.force 可在桌面模拟触屏做测试。",
+    "fullscreen": false,
+    "scaled": false,
+    "touch": { "force": false }
+  },
+  "minimap": {
+    "_comment": "小地图配置。radius_tiles 为显示半径（格），zoom_levels 为可切换缩放级别。",
+    "size": 200,
+    "radius_tiles": 16,
+    "zoom_levels": [0.5, 0.75, 1.0, 1.5, 2.0],
+    "default_zoom_index": 2
+  },
+  "transition": {
+    "_comment": "区域间用门切换时的淡入淡出过渡（秒）。走到出口 → 淡出 fade_out → 黑屏 hold 期间加载新区域 → 淡入 fade_in。",
+    "enabled": true,
+    "fade_out": 0.35,
+    "hold": 0.18,
+    "fade_in": 0.40,
+    "color": [0, 0, 0]
+  },
+  "performance": {
+    "_comment": "性能优化（M14）。四叉树用于子弹×敌人邻近查询：当『存活敌人 × 活跃子弹』>= work_threshold 时才构建（小规模线性遍历更快，避免无谓开销）。capacity/max_depth 决定分区粒度。",
+    "quadtree_enabled": true,
+    "quadtree_work_threshold": 2500,
+    "quadtree_capacity": 8,
+    "quadtree_max_depth": 6
+  },
+  "scan": {
+    "_comment": "Q 键辐射扫描。污染区在【小地图】与【世界视图】中默认 100% 完全隐藏（minimap_base_alpha=0 / world_base_reveal=0），无论是否曾经到过；唯一显示方式是按 Q 主动扫描。扫描后显形 duration 秒，再用 fade 秒缓缓褪色至完全消失。扫描有 cooldown 秒冷却，冷却期间按 Q 无效。安全区（走廊/废弃房间/净化点）不受影响，默认可见。",
+    "key": "q",
+    "duration": 5.0,
+    "fade": 2.0,
+    "cooldown": 6.0,
+    "minimap_base_alpha": 0,
+    "minimap_max_alpha": 62,
+    "world_base_reveal": 0.0,
+    "radius_tiles": 22,
+    "cooldown_bar": {
+      "_comment": "HUD 扫描冷却进度条外观。",
+      "x": 20,
+      "y": 132,
+      "width": 168,
+      "height": 10,
+      "color_ready": [120, 255, 200],
+      "color_cooling": [120, 130, 145],
+      "label": "扫描冷却"
+    }
+  }
+}
