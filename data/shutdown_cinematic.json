@@ -1,0 +1,58 @@
+{
+  "_comment": "关机演出（SHUTDOWN_CINEMATIC）。触发条件：护盾破裂 → PL 全部自动引爆 → 温度降到 thermal.shutdown_temp 以下。这是成功结局，玩家不需要做任何操作。",
+  "total": 16.2,
+  "timeline": {
+    "_comment": "charge_end 必须等于蓄力音效时长（intro_pl_charge.mp3 = 8.84s）；burst = fire + 5.0（主控要求：发射 5 秒后核心小爆炸）。",
+    "emerge": 0.0,
+    "emerge_end": 1.3,
+    "charge_start": 1.0,
+    "charge_end": 8.85,
+    "fire": 8.85,
+    "beam_hold": 13.2,
+    "burst": 13.85,
+    "text_in": 14.45,
+    "end": 16.2
+  },
+  "sfx": {
+    "_comment": "蓄力 / 发射沿用开场演出的那两个音效；核心爆炸用 shutdown_burst（acgcb.mp3）。",
+    "charge": "intro_pl_charge",
+    "fire": "intro_pl_fire",
+    "burst": "shutdown_burst"
+  },
+  "sl": {
+    "_comment": "两侧 冷却回路发生器：从画面外滑入到 in_x 比例处，lens 半径与高度比例。",
+    "in_x": 0.115,
+    "out_x": -0.09,
+    "body_w": 118,
+    "body_h": 74,
+    "lens_r": 22
+  },
+  "core": {
+    "radius": 92,
+    "hot": [230, 255, 232],
+    "metal": [104, 120, 110],
+    "burst_color": [150, 255, 178]
+  },
+  "beam": {
+    "width": 13,
+    "color": [110, 250, 142],
+    "core_color": [236, 255, 240]
+  },
+  "flash": {
+    "color": [214, 255, 222],
+    "peak": 238,
+    "rise": 0.10,
+    "fade": 1.35
+  },
+  "shake": {
+    "amp": 17.0,
+    "duration": 0.95,
+    "freq": 35.0
+  },
+  "texts": {
+    "warn": "冷却回路 · 对射关机程序启动",
+    "charge": "蓄能中",
+    "title": "关机成功",
+    "sub": "反应堆已安全停堆 · 危机解除"
+  }
+}
