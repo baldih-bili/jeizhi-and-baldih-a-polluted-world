@@ -1,0 +1,37 @@
+{
+  "_comment": "战斗与污染值联动、辐射动态波动等平衡配置。",
+  "combat": {
+    "contamination_on_hit": {
+      "animal": 12,
+      "plant": 18,
+      "humanoid": 20,
+      "boss": 30,
+      "boss_phase_bonus": 1.5,
+      "default": 15
+    },
+    "contamination_on_hit_variance": 0.25
+  },
+  "radiation_noise": {
+    "_comment": "辐射动态波动：不论身处何区域，读数在基础值上叠加随机噪声，让盖格计数器'跳动'而非线性增减。数值单位与辐射率一致（点/秒）。",
+    "enabled": true,
+    "min": 0.1,
+    "max": 4.0,
+    "smoothing": 0.12,
+    "hud_jitter_enabled": true
+  },
+  "audio": {
+    "_comment": "音频总线音量（0~1）。总控 → 分管 BGM / 音效 / 环境音。",
+    "master": 0.85,
+    "bgm": 0.55,
+    "sfx": 0.85,
+    "ambient": 0.42
+  },
+  "ambient_oneshots": {
+    "_comment": "环境一次性音效的随机触发调度（远处金属滴水 / 变异生物低吼 / 爬行 / 应急灯电流）。min_interval~max_interval 秒随机一次；weights 为权重；safe_weights 为安全区专用权重（生物音不出现）。",
+    "enabled": true,
+    "min_interval": 4.0,
+    "max_interval": 11.0,
+    "weights": { "drip": 0.34, "crawl": 0.28, "growl": 0.22, "electric_buzz": 0.16 },
+    "safe_weights": { "drip": 0.5, "electric_buzz": 0.35, "crawl": 0.15, "growl": 0.0 }
+  }
+}
