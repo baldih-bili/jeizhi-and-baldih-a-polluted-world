@@ -1,0 +1,99 @@
+{
+  "_comment": "反应堆热工模拟 v9（虚构科幻设定，不对应任何现实核设施）。温度开场 300°C，**永远上涨、没有上限**：SL/风扇/冷却液/泵只能减慢上涨，压不到 rise_floor 以下。温度 > shield_damage_temp 后护盾持续掉落；护盾归零 → 紧急关机窗口 320 秒，控制台手动紧急停堆（95% 递减成功率）→ 热源清零，自动化协议接管 SL（过载 100%、锁定、恒定 -600°C/s）→ 温度按 -600°C/s 固定速率回落，≤ recover_temp(6000) 自动关机演出；窗口耗尽 → 临界 120 秒，必须跑到下水道（pipe_entrance）逃生点才算存活，没到就熔毁。熔毁阶段温度被压回 ≤6000 也会直接解除。所有数值均可调。",
+  "region": "reactor_core",
+  "title": "反应堆紧急控制",
+  "hotkey": "reactor_status",
+  "activate_on": "new_game",
+  "activate_region": "reactor_core",
+  "thermal": {
+    "initial_temp": 300.0,
+    "stable_min": 200.0,
+    "stable_max": 6000.0,
+    "overheat_temp": 6000.0,
+    "alarm_temp": 6200.0,
+    "shield_damage_temp": 7000.0,
+    "shield_damage_per_second": 0.5,
+    "shield_max": 100.0,
+    "bar_ref_temp": 12000.0,
+    "_bar_comment": "bar_ref_temp 只是控制台压力表的刻度参考，**不是温度上限**（温度无上限）。",
+    "rise_floor": 0.5,
+    "_floor_comment": "每秒最低升温：冷却（SL/风扇/冷却液/泵/降 PL）再强也只能把升温压到这条线，温度因此永远上涨。想让它真正能被压下来，把这里改成 0。",
+    "shutdown_temp": 400.0,
+    "_shutdown_comment": "正常关机温度额定值（保留给旧存档/文案引用，不再作为解除阈值）。",
+    "recover_temp": 6000.0,
+    "_recover_comment": "解除阈值：关闭流程（blast/shutdown）与熔毁阶段（critical）只要温度降到该值（含）以下，就解除危机 —— 前者进自动关机演出，后者直接化险为夷（不必再逃）。"
+  },
+  "lasers": {
+    "_comment": "激光阵列与散热设备。控制棒功率 4 台：每局随机 pl_controllable_min~max 台可控制（默认 pl_default=65%，可调，下限 pl_min=20%），其余锁死在 failure_level=65% 不可调。散热 = 冷却×2（每台满 6）+ 风扇×3（每台满 3.5）+ 控制室冷却液×2 路（每路满 3.5，须解谜恢复冷却通道）+ 冷却液室泵×2（每台满 pump_full_cool=3.0，默认全关，须去冷却液室手动开启，独立于控制室冷却液）+ 基础 1。全部拉满 = 36.5°C/s。只要至少 1 台 控制棒可控并压到 20%，净率即可转负（真正救堆）；4 台全锁死时发热 40 > 散热 36.5 → 净率 +3.5，熔毁不可避免。",
+    "pl_count": 4,
+    "pl_locked": true,
+    "pl_default": 0.6,
+    "pl_full_heat": 6.0,
+    "pl_min": 0.2,
+    "pl_step": 0.05,
+    "pl_controllable_min": 1,
+    "pl_controllable_max": 3,
+    "pl_failure_level": 0.65,
+    "sl_count": 2,
+    "sl_default": 0.25,
+    "sl_full_cool": 8.0,
+    "sl_step": 0.05,
+    "sl_overload_mult": 2.0,
+    "_sl_overload_comment": "PL 引爆后自动化协议接管 SL：过载充能至 100% 并锁定（玩家不可调）。倍数只用于面板文案。",
+    "sl_overload_cool_rate": 600.0,
+    "_sl_overload_cool_comment": "过载接管后堆芯的**固定降温速率**（°C/s）：不再按 SL/风扇/冷却液/泵逐项累加，冷却过载一启动，温度就按 -600°C/s 往下拉（从 12000 降到 6000 约 10 秒）。",
+    "fan_count": 3,
+    "fan_default": 0.25,
+    "fan_full_cool": 4.5,
+    "fan_step": 0.05,
+    "coolant_loops": 2,
+    "coolant_loop_full_cool": 4.5,
+    "coolant_step": 0.05,
+    "coolant_restore_level": 0.5,
+    "pump_count": 2,
+    "pump_full_cool": 4.0,
+    "pump_step": 0.05,
+    "pump_default_level": 1.0,
+    "base_cool": 1.0
+  },
+  "meltdown": {
+    "_comment": "临界阶段的逃生倒计时（秒）：降温窗口耗尽即进入临界，必须在 120 秒内跑到下水道逃生点。",
+    "duration": 120.0
+  },
+  "emergency_shutdown": {
+    "_comment": "引爆手续（紧急关机窗口内、控制台按钮 / E 键手动启动）：\nbase_chance 起始成功率，随窗口耗时按 decay_per_second 递减，下限 min_chance；\ncooldown 为两次尝试的间隔；fail_heat / fail_shield 为失败惩罚（温度冲高 / 护盾再损）。\n成功 → PL 全部过载引爆、热源清零，温度交给散热自然回落（不瞬间赋值）。",
+    "_blast_comment": "引爆瞬间的能量冲击：温度先 micro 上冲 blast_spike 再回落，blast_duration 秒后把温度控制权交还给散热积分（不再强行赋值）。blast_fx_tail 为特效继续播放的尾巴，blast_beat_interval 为多台 PL 连爆的节拍。",
+    "blast_duration": 4.5,
+    "blast_spike": 320.0,
+    "blast_fx_tail": 2.0,
+    "blast_beat_interval": 0.11,
+    "base_chance": 0.95,
+    "decay_per_second": 0.003,
+    "min_chance": 0.05,
+    "cooldown": 4.0,
+    "fail_heat": 400.0,
+    "fail_shield": 10.0
+  },
+  "overheat_alarm": {
+    "temp": 6200.0,
+    "loop": {
+      "file": "overheat.mp3",
+      "volume": 0.75
+    }
+  },
+  "escape": {
+    "_comment": "撤离。critical 阶段：跑到「下水道逃生点」即存活（本区入口门在临界阶段变成下水道检修口）；正常阶段：在管道入口可撤离设施（放弃关停）→ 逃离结局。",
+    "enabled": true,
+    "region": "pipe_entrance",
+    "label": "下水道逃生点",
+    "critical_uses_entry": true
+  },
+  "emergency_window": {
+    "_comment": "护盾归零后的**紧急关机窗口**（秒）：窗口内要完成手动引爆手续并把温度\n压到 thermal.shutdown_temp（额定值）以下才自动关机；压不下来则进入临界阶段。",
+    "duration": 320.0
+  },
+  "critical": {
+    "_comment": "临界阶段：核心膨胀 + 小范围爆炸演出，参数在 data/critical_cinematic.json。",
+    "cinematic": true
+  }
+}
