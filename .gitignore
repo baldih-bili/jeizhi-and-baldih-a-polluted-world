@@ -1,0 +1,64 @@
+# 运行环境 / 构建产物
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+dist/
+build/
+dist*/
+build*/
+spec*/
+*.spec
+!buildozer.spec
+selftest_report.txt
+
+# 本地存档、调试输出、临时目录
+saves/
+smoke_out/
+shots/
+update/
+_lz/
+_lanzou/
+_uptest/
+.pytest_cache/
+
+# 内部工作目录（AI 协作记录，不对外）
+.workbuddy/
+
+# 源码压缩包（由 tools/make_source_zip.py 生成）
+*.zip
+
+# ---------------------------------------------------------------
+# 第三方版权音频：不随源码分发
+# 这几个文件来自第三方作品（外部音乐 / 音效素材），版权不属于本项目作者，
+# 因此不纳入仓库。缺失时游戏会自动跳过该音效（audio_manager 加载前会检查
+# 文件是否存在），不影响运行；如需完整效果请自行替换为你有权使用的素材。
+# ---------------------------------------------------------------
+assets/audio/bgm/meltdown_theme.mp3
+assets/audio/sfx/intro_pl_charge.mp3
+assets/audio/sfx/intro_pl_fire.mp3
+assets/audio/sfx/intro_core.mp3
+
+# 临时/调试产物
+_*.json
+_*.log
+_*.html
+_*.zip
+assets/audio/sfx/shutdown_burst.mp3
+
+# 本机联机档案（昵称/上次房间）—— 玩家私有数据，绝不入仓、绝不打包
+data/player_profile.json
+data/player_profile.json.devbak
+
+# 外置素材（体积大，走 Release 附件 + 首次启动下载）
+assets/video/
+assets/bin/
+.build_stash/
+
+# 玩家下载的视频素材目录（开发环境 writable_dir 就是项目根）
+/video/
+
+# 分片化素材与引导下载的第三方二进制（体积大 + 第三方版权，只走 Release 附件）
+/shards/
+/bin/
