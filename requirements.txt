@@ -1,0 +1,6 @@
+# 必须使用 Python 3.12（3.13 的 cp313 wheel 存在 DLL 兼容问题，见 README）
+pygame-ce>=2.5
+# 美术工具链（tools/generate_tiles.py / generate_sprites.py 生成像素贴图）；游戏运行本身不依赖 Pillow
+pillow>=10
+# 音频工具链（tools/generate_audio.py 程序化合成 BGM/音效）；游戏运行本身不依赖 numpy
+numpy>=1.26
