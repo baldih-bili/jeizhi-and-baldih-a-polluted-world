@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 WorkBuddy 衍生作品贡献者
+
+本许可 **仅** 适用于本仓库中带有以下 SPDX 标记、且未引用 HBM 源码/贴图
+或《被污染的世界》原始代码的 **原创新增文件**：
+
+  src/ui/thought_bubble.py        （《余影》式角色头顶引导气泡）
+  src/render/png_read.py          （纯 Python PNG 解码器）
+  tools/make_missing_audio.py     （程序化音频合成）
+  tools/derbmk.py                 （DFC→RBMK 术语替换工具）
+
+其余文件不适用本许可：
+  - 游戏本体与大部分素材：原作《被污染的世界》自定义协议（见 LICENSE.txt）
+  - HBM 算法移植与贴图：LGPL-3.0（见 HBM_LICENSE.txt / HBM_LICENSE.LESSER.txt、
+    assets/hbm_rbmk/LICENSE.HBM）
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
