@@ -1,0 +1,321 @@
+{
+  "_comment": "枪械手感总表（维度一/二/三）。defaults 是兜底值，kinds 按武器 kind 覆盖，武器自己还能在 weapons.json 的 feel 里再覆盖一层。代码零硬编码。",
+  "defaults": {
+    "muzzle": {
+      "_comment": "枪口焰：duration 秒内衰减；core 中心亮斑半径；cone 锥长；cone_deg 张角；sparks 火花数。",
+      "duration": 0.07,
+      "core": 7.0,
+      "cone": 38.0,
+      "cone_deg": 24.0,
+      "sparks": 4,
+      "color": [
+        255,
+        232,
+        170
+      ]
+    },
+    "shell": {
+      "_comment": "弹壳：沿枪身右侧抛出，带 2 次弹跳；enabled=false 的能量武器不抛壳。",
+      "enabled": true,
+      "speed": [
+        120,
+        165
+      ],
+      "life": 1.5,
+      "size": 3,
+      "bounces": 2,
+      "color": [
+        206,
+        168,
+        92
+      ]
+    },
+    "recoil": {
+      "_comment": "后坐力：back 枪身后退像素；lift 枪口上抬角度；recover 回弹速度（越大越快）。",
+      "back_mult": 1.0,
+      "lift": 5.5,
+      "recover": 12.0
+    },
+    "bloom": {
+      "_comment": "连射散布膨胀：每发加 per_shot 度，上限 max，停火按 decay 度/秒收回。",
+      "per_shot": 1.0,
+      "max": 8.0,
+      "decay": 6.5
+    },
+    "shake": {
+      "_comment": "屏幕震动：amp 像素幅度（会被 max_amp 夹住，防眩晕），duration 秒，freq 抖动频率。",
+      "amp": 1.6,
+      "duration": 0.09,
+      "freq": 46.0
+    },
+    "tracer": {
+      "_comment": "弹道拖尾：高速弹在身后留一条极短细线。",
+      "life": 0.055,
+      "width": 2,
+      "length": 26
+    },
+    "decal": {
+      "_comment": "墙上弹孔：存在 life 秒后淡出。",
+      "life": 1.6,
+      "size": 6.0
+    },
+    "crit": {
+      "_comment": "暴击：概率与倍率，命中时飘黄字。",
+      "chance": 0.16,
+      "mult": 2.0
+    },
+    "sfx": {
+      "fire": "fire_default",
+      "empty": "empty"
+    }
+  },
+  "kinds": {
+    "pistol": {
+      "_comment": "激光手枪：蓝白枪口焰、无弹壳、后坐力小、震动轻。",
+      "muzzle": {
+        "color": [
+          150,
+          232,
+          255
+        ],
+        "cone": 40.0,
+        "cone_deg": 22.0,
+        "duration": 0.06,
+        "sparks": 3,
+        "core": 7.0
+      },
+      "shell": {
+        "enabled": false
+      },
+      "recoil": {
+        "lift": 6.5,
+        "back_mult": 1.0
+      },
+      "shake": {
+        "amp": 1.1,
+        "duration": 0.07
+      },
+      "bloom": {
+        "per_shot": 1.2,
+        "max": 7.0
+      },
+      "tracer": {
+        "life": 0.07,
+        "width": 3,
+        "length": 34
+      },
+      "sfx": {
+        "fire": "fire_laser"
+      }
+    },
+    "rifle": {
+      "_comment": "脉冲步枪：橙黄枪口焰 + 抛壳，连射散布涨得快。",
+      "muzzle": {
+        "color": [
+          255,
+          214,
+          130
+        ],
+        "cone": 46.0,
+        "cone_deg": 26.0,
+        "duration": 0.07,
+        "sparks": 5,
+        "core": 8.0
+      },
+      "recoil": {
+        "lift": 4.0,
+        "back_mult": 1.2
+      },
+      "shake": {
+        "amp": 1.5,
+        "duration": 0.08
+      },
+      "bloom": {
+        "per_shot": 1.5,
+        "max": 10.0,
+        "decay": 7.5
+      },
+      "tracer": {
+        "life": 0.05,
+        "width": 2,
+        "length": 22
+      },
+      "sfx": {
+        "fire": "fire_rifle"
+      }
+    },
+    "mg": {
+      "_comment": "重机枪：橙色大枪口焰 + 连续震屏 + 散布涨得最快，不压枪就全靠概率。",
+      "muzzle": {
+        "color": [
+          255,
+          206,
+          120
+        ],
+        "cone": 52.0,
+        "cone_deg": 30.0,
+        "duration": 0.06,
+        "sparks": 6,
+        "core": 10.0
+      },
+      "recoil": {
+        "lift": 6.5,
+        "back_mult": 1.6
+      },
+      "shake": {
+        "amp": 2.6,
+        "duration": 0.07,
+        "freq": 54.0
+      },
+      "bloom": {
+        "per_shot": 1.1,
+        "max": 13.0,
+        "decay": 5.2
+      },
+      "tracer": {
+        "life": 0.045,
+        "width": 3,
+        "length": 26
+      },
+      "sfx": {
+        "fire": "fire_mg"
+      }
+    },
+    "shotgun": {
+      "_comment": "等离子霰弹：最重的后坐与震动，一次性抛多枚弹壳。",
+      "muzzle": {
+        "color": [
+          255,
+          182,
+          96
+        ],
+        "cone": 86.0,
+        "cone_deg": 62.0,
+        "duration": 0.11,
+        "sparks": 14,
+        "core": 15.0
+      },
+      "shell": {
+        "speed": [
+          150,
+          200
+        ],
+        "size": 3,
+        "bounces": 3
+      },
+      "recoil": {
+        "back_mult": 1.9,
+        "lift": 9.5,
+        "recover": 9.0
+      },
+      "shake": {
+        "amp": 3.4,
+        "duration": 0.16,
+        "freq": 38.0
+      },
+      "bloom": {
+        "per_shot": 3.2,
+        "max": 12.0,
+        "decay": 5.0
+      },
+      "tracer": {
+        "life": 0.04,
+        "width": 2,
+        "length": 16
+      },
+      "crit": {
+        "chance": 0.1
+      },
+      "sfx": {
+        "fire": "fire_shotgun"
+      }
+    },
+    "rail": {
+      "_comment": "电磁轨道枪：青白细长焰、无弹壳、后坐最猛但震动收敛（狙击手感要稳）。",
+      "muzzle": {
+        "color": [
+          150,
+          226,
+          255
+        ],
+        "cone": 108.0,
+        "cone_deg": 10.0,
+        "duration": 0.11,
+        "sparks": 10,
+        "core": 9.5
+      },
+      "shell": {
+        "enabled": false
+      },
+      "recoil": {
+        "back_mult": 2.1,
+        "lift": 8.0,
+        "recover": 8.0
+      },
+      "shake": {
+        "amp": 2.8,
+        "duration": 0.14,
+        "freq": 34.0
+      },
+      "bloom": {
+        "per_shot": 3.2,
+        "max": 6.0,
+        "decay": 7.0
+      },
+      "tracer": {
+        "life": 0.16,
+        "width": 4,
+        "length": 90
+      },
+      "sfx": {
+        "fire": "fire_rail"
+      }
+    },
+    "arc": {
+      "_comment": "电弧枪：紫白电弧，连射快、每发后坐小但抖动密集。",
+      "muzzle": {
+        "color": [
+          200,
+          170,
+          255
+        ],
+        "cone": 30.0,
+        "cone_deg": 34.0,
+        "duration": 0.05,
+        "sparks": 5,
+        "core": 5.0
+      },
+      "shell": {
+        "enabled": false
+      },
+      "recoil": {
+        "back_mult": 0.6,
+        "lift": 2.5
+      },
+      "shake": {
+        "amp": 1.3,
+        "duration": 0.06,
+        "freq": 60.0
+      },
+      "bloom": {
+        "per_shot": 1.0,
+        "max": 9.0,
+        "decay": 9.0
+      },
+      "tracer": {
+        "life": 0.04,
+        "width": 2,
+        "length": 18
+      },
+      "sfx": {
+        "fire": "fire_arc"
+      }
+    }
+  },
+  "limits": {
+    "_comment": "全局安全上限，防止手感参数被改爆导致眩晕。",
+    "max_shake_amp": 4.0,
+    "max_bloom": 14.0,
+    "max_recoil_lift": 12.0
+  }
+}
