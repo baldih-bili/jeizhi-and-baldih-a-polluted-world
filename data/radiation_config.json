@@ -1,0 +1,30 @@
+{
+  "_comment": "动态辐射场配置。辐射值由玩家与放射源实体的距离决定（平滑衰减），无'跨区瞬间暴涨'。环境辐射在任何非净化点位置都持续存在微小增长。",
+  "protection_factor": 1.0,
+  "_decay_comment": "净化点内的污染值回落速率（点/秒）。原 15 太慢（满污染要 133 秒），调至 30：从 2000 清到 0 约 67 秒，重度污染也能在 30 秒内回到可奔跑区间。",
+  "decay_per_second": 30.0,
+  "proximity_tick_speedup": 0.55,
+
+  "ambient": {
+    "_comment": "环境辐射：除非身处净化装置/存档点内部，玩家在任何地方都持续受到 0.1~2 点/秒 的随机微量辐射。",
+    "enabled": true,
+    "min_per_second": 0.1,
+    "max_per_second": 1.5
+  },
+
+  "falloff": {
+    "_comment": "平滑衰减曲线。curve: linear 线性 / smoothstep 平滑阶梯。",
+    "curve": "smoothstep"
+  },
+
+  "_sources_note": "圆形放射源已废除。辐射区改为不规则多边形，定义在 data/radiation_zones.json（按区域辐射等级程序化生成顶点数组）。此文件只保留全局衰减/环境/等级参数。",
+  "sources": [],
+
+  "levels": {
+    "safe":    { "label": "安全区",   "color": [90, 180, 110],  "dose_rate": 0.0,   "contamination_per_second": 0.0,  "tick_interval": 0.0 },
+    "low":     { "label": "低辐射",   "color": [170, 200, 60],  "dose_rate": 5.0,   "contamination_per_second": 2.5,  "tick_interval": 0.9 },
+    "medium":  { "label": "中辐射",   "color": [230, 180, 40],  "dose_rate": 15.0,  "contamination_per_second": 8.0,  "tick_interval": 0.45 },
+    "high":    { "label": "高辐射",   "color": [235, 120, 40],  "dose_rate": 40.0,  "contamination_per_second": 20.0, "tick_interval": 0.18 },
+    "extreme": { "label": "极高辐射", "color": [200, 60, 150],   "dose_rate": 100.0, "contamination_per_second": 45.0, "tick_interval": 0.07 }
+  }
+}
