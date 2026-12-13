@@ -1,0 +1,375 @@
+{
+ "size": 32,
+ "sizes": [
+  32,
+  64
+ ],
+ "base_angle_deg": 90,
+ "sprites": {
+  "hero": {
+   "anims": {
+    "front_idle": {
+     "frames": 2,
+     "fps": 4
+    },
+    "front_walk": {
+     "frames": 4,
+     "fps": 11
+    },
+    "front_hurt": {
+     "frames": 2,
+     "fps": 7
+    },
+    "back_idle": {
+     "frames": 2,
+     "fps": 4
+    },
+    "back_walk": {
+     "frames": 4,
+     "fps": 11
+    },
+    "back_hurt": {
+     "frames": 2,
+     "fps": 7
+    },
+    "side_idle": {
+     "frames": 2,
+     "fps": 4
+    },
+    "side_walk": {
+     "frames": 4,
+     "fps": 11
+    },
+    "side_hurt": {
+     "frames": 2,
+     "fps": 7
+    }
+   },
+   "rotate": false
+  },
+  "security": {
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 4
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 11
+    },
+    "shoot": {
+     "frames": 4,
+     "fps": 16
+    },
+    "hurt": {
+     "frames": 2,
+     "fps": 7
+    }
+   },
+   "rotate": true
+  },
+  "mutant_dog": {
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 14
+    }
+   },
+   "rotate": true
+  },
+  "mutant_rat": {
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 13
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 14
+    }
+   },
+   "rotate": true
+  },
+  "vine": {
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 5
+    },
+    "attack": {
+     "frames": 3,
+     "fps": 9
+    }
+   },
+   "rotate": false
+  },
+  "spore": {
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 5
+    },
+    "attack": {
+     "frames": 3,
+     "fps": 8
+    }
+   },
+   "rotate": false
+  },
+  "ghoul": {
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 10
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 12
+    }
+   },
+   "rotate": true
+  },
+  "behemoth": {
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 9
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 11
+    }
+   },
+   "rotate": true
+  },
+  "mother": {
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 2
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 6
+    }
+   },
+   "rotate": false
+  },
+  "rust_hound": {
+   "rotate": true,
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "sludge_behemoth": {
+   "rotate": true,
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 8
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 11
+    }
+   }
+  },
+  "slag_sentry": {
+   "rotate": false,
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 4
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 9
+    }
+   }
+  },
+  "arc_wraith": {
+   "rotate": true,
+   "anims": {
+    "idle": {
+     "frames": 2,
+     "fps": 5
+    },
+    "walk": {
+     "frames": 4,
+     "fps": 11
+    },
+    "attack": {
+     "frames": 2,
+     "fps": 13
+    }
+   }
+  }
+ },
+ "weapons": {
+  "firefly": {
+   "muzzle_len": 14,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "storm": {
+   "muzzle_len": 15,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "vulcan": {
+   "muzzle_len": 16,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 18
+    }
+   }
+  },
+  "breaker": {
+   "muzzle_len": 15,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 12
+    }
+   }
+  },
+  "railgun": {
+   "muzzle_len": 22,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 10
+    }
+   }
+  },
+  "arc": {
+   "muzzle_len": 17,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "frost": {
+   "muzzle_len": 15,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "swarm": {
+   "muzzle_len": 15,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "verdict": {
+   "muzzle_len": 15,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  },
+  "quake": {
+   "muzzle_len": 15,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "fps": 1
+    },
+    "fire": {
+     "frames": 2,
+     "fps": 14
+    }
+   }
+  }
+ }
+}
