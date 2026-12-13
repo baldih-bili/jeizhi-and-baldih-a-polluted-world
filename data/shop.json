@@ -1,0 +1,97 @@
+{
+  "_comment": "PDA 商店（M10）。用 currency 指定的货币（默认 scrap 废料）购买改装件与消耗品。价格与库存全部配置化。",
+  "currency": "scrap",
+  "currency_name": "废料",
+  "goods": [
+    {
+      "item": "mod_barrel",
+      "price": 8,
+      "stock": 2
+    },
+    {
+      "item": "mod_sight",
+      "price": 10,
+      "stock": 2
+    },
+    {
+      "item": "mod_grip",
+      "price": 12,
+      "stock": 2
+    },
+    {
+      "item": "mod_core",
+      "price": 16,
+      "stock": 2
+    },
+    {
+      "item": "mod_special",
+      "price": 22,
+      "stock": 1
+    },
+    {
+      "item": "mod_compensator",
+      "price": 10,
+      "stock": 2
+    },
+    {
+      "item": "mod_silencer",
+      "price": 20,
+      "stock": 1
+    },
+    {
+      "item": "mod_scatter_barrel",
+      "price": 15,
+      "stock": 2
+    },
+    {
+      "item": "mod_red_dot",
+      "price": 9,
+      "stock": 2
+    },
+    {
+      "item": "mod_hi_cap",
+      "price": 18,
+      "stock": 1
+    },
+    {
+      "item": "mod_stable_core",
+      "price": 16,
+      "stock": 1
+    },
+    {
+      "item": "mod_quick_mag",
+      "price": 14,
+      "stock": 2
+    },
+    {
+      "item": "mod_vert_grip",
+      "price": 11,
+      "stock": 2
+    },
+    {
+      "item": "mod_lifesteal",
+      "price": 30,
+      "stock": 1
+    },
+    {
+      "item": "mod_purifier",
+      "price": 30,
+      "stock": 1
+    },
+    {
+      "item": "medkit",
+      "price": 6,
+      "stock": 5
+    },
+    {
+      "item": "radaway",
+      "price": 5,
+      "stock": 5
+    },
+    {
+      "item": "ammo",
+      "price": 3,
+      "stock": 10
+    }
+  ]
+}
