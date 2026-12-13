@@ -1,0 +1,62 @@
+{
+  "_comment": "不规则多边形辐射区定义。废除圆形辐射源：每个区域由 region_builder 依据下列【形状原型 archetype】程序化生成多边形顶点数组（polys）。单位：世界像素。所有强度/半径/衰减数值集中于此文件。",
+  "units": "world_px",
+
+  "archetypes": {
+    "pipe_band": {
+      "_comment": "长条形管道泄漏带：沿随机方向延伸的带状多边形，边缘带锯齿，两端收窄。",
+      "name": "管道泄漏带",
+      "shape": "band",
+      "length_frac": [0.30, 0.58],
+      "width": [40, 86],
+      "jitter": [10, 26],
+      "falloff": 120,
+      "strength_scale": 0.85
+    },
+    "barrel_cluster": {
+      "_comment": "零碎的辐射桶污染点：3~5 个小而不规则的斑块，散布在区域各处。",
+      "name": "辐射桶污染点",
+      "shape": "scatter",
+      "blobs": [3, 5],
+      "size": [34, 76],
+      "irregularity": [0.25, 0.5],
+      "falloff": 85,
+      "strength_scale": 0.70
+    },
+    "core_blob": {
+      "_comment": "大面积的反应堆核心污染区：单个大型不规则多边形，内部为高强度平台。",
+      "name": "反应堆核心污染区",
+      "shape": "blob",
+      "size": [230, 400],
+      "irregularity": [0.20, 0.40],
+      "falloff": 210,
+      "strength_scale": 1.0
+    }
+  },
+
+  "level_strength": {
+    "_comment": "区域内辐射强度基数（污染值/秒 @ 多边形内部）。",
+    "low": 9.0,
+    "medium": 26.0,
+    "high": 58.0,
+    "extreme": 105.0
+  },
+
+  "level_zones": {
+    "_comment": "各辐射等级区域生成哪些形状原型。",
+    "safe": [],
+    "low": ["barrel_cluster"],
+    "medium": ["pipe_band", "barrel_cluster"],
+    "high": ["pipe_band", "core_blob"],
+    "extreme": ["core_blob", "pipe_band"]
+  },
+
+  "polygon_resolution": {
+    "_comment": "多边形顶点数区间（越多越圆滑，越少越棱角）。",
+    "band_segments": [7, 12],
+    "blob_segments": [12, 20],
+    "scatter_segments": [8, 13]
+  },
+
+  "clamp_margin": 10
+}
