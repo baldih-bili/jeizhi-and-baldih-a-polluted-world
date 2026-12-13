@@ -1,0 +1,59 @@
+{
+  "_comment": "武器数值优化（改装台的「数值优化」面板）。每选一次扣 cost 个 currency，加成写入 WeaponState.upgrades 并在 stat() 里与改装件加成一起结算。floor 为该属性的最低允许值，floor_ratio 让下限随武器基础值缩放（取两者较大值）；magazine_size / damage 不设下限也不设次数上限，可无限叠加。delta_ratio 是「按基础值的百分比」增量（伤害用它，避免高伤武器的绝对增量被稀释）。heat_gain（过热系数）越小越好，下限 0.10 且不低于基础值的 30%，避免出现零发热武器。cost 5：一次优化大致等于两只变异体的废料量。",
+  "cost": 5,
+  "currency": "scrap",
+  "currency_name": "废料",
+  "options": [
+    {
+      "key": "damage",
+      "name": "伤害优化",
+      "desc": "提高每发子弹的伤害（无次数上限）",
+      "delta": 2,
+      "delta_ratio": 0.06,
+      "floor": null,
+      "floor_ratio": null,
+      "lower_is_better": false,
+      "fmt": "{:.0f}"
+    },
+    {
+      "key": "spread_degrees",
+      "name": "散布优化",
+      "desc": "收紧弹道扩散，远处命中更集中",
+      "delta": -0.2,
+      "floor": 0.1,
+      "floor_ratio": 0.25,
+      "lower_is_better": true,
+      "fmt": "{:.2f}°"
+    },
+    {
+      "key": "fire_rate",
+      "name": "射速优化",
+      "desc": "缩短射击间隔，开火更连贯（无次数上限）",
+      "delta": -0.01,
+      "floor": 0.04,
+      "floor_ratio": 0.15,
+      "lower_is_better": true,
+      "fmt": "{:.2f}s"
+    },
+    {
+      "key": "magazine_size",
+      "name": "弹容量优化",
+      "desc": "扩大弹匣容量（无次数上限）",
+      "delta": 2,
+      "floor": null,
+      "floor_ratio": null,
+      "lower_is_better": false,
+      "fmt": "{:.0f}"
+    },
+    {
+      "key": "heat_gain",
+      "name": "过热优化",
+      "desc": "降低枪管发热，连射更久才过热锁死",
+      "delta": -0.05,
+      "floor": 0.1,
+      "floor_ratio": 0.3,
+      "lower_is_better": true,
+      "fmt": "{:.2f}"
+    }
+  ]
+}
