@@ -1,0 +1,223 @@
+{
+  "_comment": "9 名 NPC 与对话树。每个 NPC 有多个对话节点，选项可影响结局标志（flags）。剧情为虚构科幻设定。",
+  "npcs": [
+    { "id": "ella", "name": "艾拉", "color": [230, 150, 200], "role": "幸存者医疗官",
+      "region": "abandoned_quarters" },
+    { "id": "echo7", "name": "Echo-7", "color": [140, 200, 255], "role": "残存 AI 碎片",
+      "region": "substation" },
+    { "id": "lao_chen", "name": "老陈", "color": [210, 190, 140], "role": "老维修工",
+      "region": "maintenance_tunnels" },
+    { "id": "victor", "name": "维克多", "color": [200, 120, 120], "role": "安保队长",
+      "region": "control_lobby" },
+    { "id": "rebecca", "name": "丽贝卡", "color": [150, 230, 180], "role": "植物学家",
+      "region": "greenhouse_dome" },
+    { "id": "ghost", "name": "幽灵", "color": [160, 160, 190], "role": "身份不明",
+      "region": "underground_lab" },
+    { "id": "alexei", "name": "阿列克谢", "color": [220, 170, 120], "role": "前工程师",
+      "region": "waste_storage" },
+    { "id": "xiaoman", "name": "小满", "color": [240, 210, 160], "role": "学徒工程师",
+      "region": "turbine_hall" },
+    { "id": "bishop", "name": "主教", "color": [200, 200, 220], "role": "神秘观察者",
+      "region": "reactor_ring" }
+  ],
+  "dialogs": {
+    "ella": {
+      "start": {
+        "text": "雷恩？真的是你……我以为RBMK-4号机组 里再没有活人了。",
+        "options": [
+          { "text": "我是来关停反应堆的。", "next": "mission" },
+          { "text": "你还好吗？", "next": "care" }
+        ]
+      },
+      "mission": {
+        "text": "那就快去。但记住——控制棒冷却回路被堵死了，你需要先恢复供电。",
+        "options": [
+          { "text": "我会的。", "next": "end", "flag": "knows_coolant" }
+        ]
+      },
+      "care": {
+        "text": "活着就是最大的奢侈。别为我浪费时间，反应堆等不起。",
+        "options": [
+          { "text": "明白。", "next": "end", "flag": "ella_trust" }
+        ]
+      },
+      "end": { "text": "愿辐射别追上你，渡鸦。", "options": [] }
+    },
+    "echo7": {
+      "start": {
+        "text": "检测到前首席工程师身份。……我的大部分记忆已损毁。",
+        "options": [
+          { "text": "你还记得事故原因吗？", "next": "accident" },
+          { "text": "帮我开门。", "next": "door" }
+        ]
+      },
+      "accident": {
+        "text": "冷却系统被主动关闭过。日志显示……一个内部权限编号。我无法读取完整。",
+        "options": [
+          { "text": "内部人员？", "next": "end", "flag": "knows_sabotage" }
+        ]
+      },
+      "door": {
+        "text": "权限已授予 A 级通道——这张 A 级权限卡你收好，门禁认卡不认人。小心，管道里有东西在移动。",
+        "options": [
+          { "text": "谢谢。", "next": "end", "flag": "has_a_access", "item": "keycard_a" }
+        ]
+      },
+      "end": { "text": "保持你的核心温度，渡鸦。", "options": [] }
+    },
+    "lao_chen": {
+      "start": {
+        "text": "小雷？我这把老骨头还以为要烂在隧道里了。",
+        "options": [
+          { "text": "隧道通向哪里？", "next": "tunnel" },
+          { "text": "需要帮忙吗？", "next": "help" }
+        ]
+      },
+      "tunnel": {
+        "text": "直通外围环廊。阀门密码我想想……是 414709，记牢了。快到头了？这还有张 A 级权限卡，一并拿去。",
+        "options": [
+          { "text": "记住了。", "next": "end", "flag": "knows_reactor_code", "item": "keycard_a" }
+        ]
+      },
+      "help": {
+        "text": "帮我看着点那些藤蔓就行。它们会动，真的会动。",
+        "options": [
+          { "text": "我会清理它们。", "next": "end", "flag": "chen_trust" }
+        ]
+      },
+      "end": { "text": "去吧，别回头。", "options": [] }
+    },
+    "victor": {
+      "start": {
+        "text": "站住。出示权限——哦，是雷恩。抱歉，安保系统已经疯了。",
+        "options": [
+          { "text": "安保机器人失控了？", "next": "security" },
+          { "text": "我带你出去。", "next": "rescue" }
+        ]
+      },
+      "security": {
+        "text": "数据核心被污染，它们见人就开火。主控室里有主控终端，也许能关掉它们。",
+        "options": [
+          { "text": "我去主控室。", "next": "end", "flag": "knows_security" }
+        ]
+      },
+      "rescue": {
+        "text": "不。我留下守住这道门。你只要关掉反应堆，我们就都自由了。",
+        "options": [
+          { "text": "……好。", "next": "end", "flag": "victor_trust" }
+        ]
+      },
+      "end": { "text": "别让我失望。", "options": [] }
+    },
+    "rebecca": {
+      "start": {
+        "text": "这些孢子……它们不是自然变异的。是泄露的冷却剂催生的。",
+        "options": [
+          { "text": "有办法抑制吗？", "next": "suppress" },
+          { "text": "你为什么不离开？", "next": "stay" }
+        ]
+      },
+      "suppress": {
+        "text": "高浓度净化剂能压制它们的活性。白鸦净化者……如果你能组装它。",
+        "options": [
+          { "text": "我记下了。", "next": "end", "flag": "knows_purifier_weapon" }
+        ]
+      },
+      "stay": {
+        "text": "总得有人记录它们。哪怕最后只剩一行数据。",
+        "options": [
+          { "text": "我会把记录带出去。", "next": "end", "flag": "rebecca_trust" }
+        ]
+      },
+      "end": { "text": "孢子母体在等它的养料。小心。", "options": [] }
+    },
+    "ghost": {
+      "start": {
+        "text": "你看见我了。有意思——很少有人能看见。",
+        "options": [
+          { "text": "你是谁？", "next": "who" },
+          { "text": "这里发生了什么？", "next": "what" }
+        ]
+      },
+      "who": {
+        "text": "一个没能及时离开的名字。或者，是主控 AI 最后的投影。你猜。",
+        "options": [
+          { "text": "我猜你是 AI。", "next": "end", "flag": "ghost_is_ai" }
+        ]
+      },
+      "what": {
+        "text": "有人想重启反应堆。为了'重生'。他没成功，但也没完全失败。",
+        "options": [
+          { "text": "重生是什么意思？", "next": "end", "flag": "knows_rebirth_hint" }
+        ]
+      },
+      "end": { "text": "核心在等你，渡鸦。", "options": [] }
+    },
+    "alexei": {
+      "start": {
+        "text": "别过来……我身上辐射太高了。",
+        "options": [
+          { "text": "我有抗辐射宁。", "next": "give" },
+          { "text": "你需要什么？", "next": "need" }
+        ]
+      },
+      "give": {
+        "text": "……谢谢。你知道吗，关闭反应堆有个更快的办法，但代价很大。",
+        "options": [
+          { "text": "什么办法？", "next": "end", "flag": "knows_sacrifice" }
+        ]
+      },
+      "need": {
+        "text": "我只想……看一眼外面的天。替我看看。",
+        "options": [
+          { "text": "我一定会的。", "next": "end", "flag": "alexei_trust" }
+        ]
+      },
+      "end": { "text": "走吧。别回头看废料堆。", "options": [] }
+    },
+    "xiaoman": {
+      "start": {
+        "text": "雷恩老师！我在日志里学过你的操作规范！",
+        "options": [
+          { "text": "叫我雷恩就好。", "next": "friendly" },
+          { "text": "这里危险，躲好。", "next": "warn" }
+        ]
+      },
+      "friendly": {
+        "text": "我把控制棒操作手册背下来了！插入顺序是关键——别搞错。",
+        "options": [
+          { "text": "说来听听。", "next": "end", "flag": "knows_rod_sequence" }
+        ]
+      },
+      "warn": {
+        "text": "我不怕。我是工程师，不是逃兵。",
+        "options": [
+          { "text": "那跟我来。", "next": "end", "flag": "xiaoman_trust" }
+        ]
+      },
+      "end": { "text": "老师，别让反应堆赢。", "options": [] }
+    },
+    "bishop": {
+      "start": {
+        "text": "渡鸦。我等你很久了。三条路摆在你面前，而我将见证你的选择。",
+        "options": [
+          { "text": "你是谁？", "next": "who" },
+          { "text": "什么选择？", "next": "choice" }
+        ]
+      },
+      "who": {
+        "text": "一个记录结局的人。核心关上之后，历史将记住你做了什么，而不是你说了什么。",
+        "options": [
+          { "text": "我不在乎历史。", "next": "end", "flag": "bishop_met" }
+        ]
+      },
+      "choice": {
+        "text": "完美、牺牲、还是逃离。别忘了还有第三种——真正让这片土地重生的方式。",
+        "options": [
+          { "text": "我会找到它。", "next": "end", "flag": "knows_true_ending" }
+        ]
+      },
+      "end": { "text": "去核心吧。真相在那里等你。", "options": [] }
+    }
+  }
+}
