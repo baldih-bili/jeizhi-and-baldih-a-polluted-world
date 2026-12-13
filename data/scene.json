@@ -1,0 +1,22 @@
+{
+  "name": "辐射测试场景",
+  "world_width": 3000,
+  "world_height": 2000,
+  "player_spawn": [300, 300],
+  "_comment": "放射源实体定义在 radiation_config.json；purifiers 为净化装置（安全点）；enemy_spawns 为敌人刷点（M4）。tilemap 字段为 M8 的 13 区域数据入口。",
+  "purifiers": [
+    { "x": 300,  "y": 300,  "radius": 90 },
+    { "x": 1500, "y": 950,  "radius": 90 },
+    { "x": 2700, "y": 1800, "radius": 90 }
+  ],
+  "enemy_spawns": [
+    { "type": "mutant_rat",     "x": 700,  "y": 500 },
+    { "type": "mutant_rat",     "x": 1000, "y": 700 },
+    { "type": "mutant_rat",     "x": 2600, "y": 500 },
+    { "type": "spore_lurker",   "x": 1300, "y": 300 },
+    { "type": "spore_lurker",   "x": 1900, "y": 1300 },
+    { "type": "ghoul_stalker",  "x": 1700, "y": 350 },
+    { "type": "ghoul_stalker",  "x": 2200, "y": 1100 },
+    { "type": "ghoul_stalker",  "x": 900,  "y": 1400 }
+  ]
+}
