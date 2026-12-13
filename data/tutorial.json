@@ -1,0 +1,91 @@
+{
+  "_comment": "新手教学（训练模拟舱）。mode=card：暂停世界显示说明卡，Enter 继续；mode=act：世界继续运行，完成 goal 后自动推进。goal.type 支持 move/shoot/reload/pickup/radiation/kill/boss_damage/exit。所有文案可自由修改。",
+  "region": "training_sim",
+  "skip_hint": "Esc 跳过教学",
+  "steps": [
+    {
+      "id": "intro_1",
+      "mode": "card",
+      "title": "2180 年 · RBMK-4号机组",
+      "body": "世界最大的核电站已经无人值守三年。\nAI 报废，冷却停摆，堆芯温度正一寸寸爬向红线。\n\n你是雷恩·维恩，代号「渡鸦」——\nRBMK-4号机组 的前首席工程师。\n唯一还看得懂这座设施的人。"
+    },
+    {
+      "id": "intro_2",
+      "mode": "card",
+      "title": "潜入之前 · 预演",
+      "body": "在真正钻进管道之前，你接入了电站的维护模拟系统。\n这里的一切都是数字孪生：变异体、辐射、\n甚至那台守在堆芯前的「熔毁化身」。\n\n在模拟里你不会受伤，也不会被辐射侵蚀。\n先把该按的键按对。"
+    },
+    {
+      "id": "controls",
+      "mode": "card",
+      "title": "基本操作",
+      "body": "WASD 移动      Shift 冲刺      鼠标瞄准      左键射击\nR 换弹         1 / 2 或滚轮 切枪      E 交互 / 切换区域\n\nQ 辐射扫描      K 反应堆状态     M 大地图      I 背包\nJ 任务日志      N 改装工作台     P 暂停       F9 / F10 存读档\n\n目标：抵达反应堆核心控制室，手动关闭反应堆。"
+    },
+    {
+      "id": "move",
+      "mode": "act",
+      "hint": "（低声）先动一动……WASD，让我看看这具身体还听不听话。",
+      "goal": { "type": "move", "value": 260 }
+    },
+    {
+      "id": "shoot",
+      "mode": "act",
+      "hint": "枪还在。鼠标瞄准，左键——对准那边空罐子试试。",
+      "goal": { "type": "shoot", "value": 3 }
+    },
+    {
+      "id": "reload",
+      "mode": "act",
+      "hint": "弹匣空了就该换。按 R。别慌，模拟里不会真的死。",
+      "goal": { "type": "reload", "value": 1 }
+    },
+    {
+      "id": "pickup",
+      "mode": "act",
+      "hint": "地上有光……过去按 E，把能用的都捡上。",
+      "goal": { "type": "pickup", "value": 1 }
+    },
+    {
+      "id": "rad",
+      "mode": "card",
+      "title": "辐射与污染",
+      "body": "右上角的绿色区域是辐射源。靠近时，盖格计数器的\n滴答声会越来越密。\n\n现实里污染值会一路累积：\n1000 之后跑不动，1500 开始掉血，2000 会晕厥。\n\n在模拟里不会——但记住那个声音。"
+    },
+    {
+      "id": "rad_go",
+      "mode": "act",
+      "hint": "右上角那片绿……盖格会叫。走近点，听听它有多急。",
+      "goal": { "type": "radiation", "value": 1 }
+    },
+    {
+      "id": "kill",
+      "mode": "act",
+      "hint": "有东西窜过去了。别怕，是模拟的——击倒它。",
+      "goal": { "type": "kill", "value": 1 }
+    },
+    {
+      "id": "boss",
+      "mode": "card",
+      "title": "Boss 演练",
+      "body": "大厅下方那道身影，是堆芯前的守门人。\n真实战斗里，它会随血量分阶段改变攻击方式，\n需要边打边躲。\n\n现在，先在它身上留下点伤害。"
+    },
+    {
+      "id": "boss_hit",
+      "mode": "act",
+      "hint": "下面那个大家伙……给它一下，让我知道自己还行。",
+      "goal": { "type": "boss_damage", "value": 120 }
+    },
+    {
+      "id": "outro",
+      "mode": "card",
+      "title": "准备好了",
+      "body": "模拟结束。\n\n推开门，你就正式进入RBMK-4号机组。\n背包会被清空，装备与补给要自己去找。\n反应堆不会等你。"
+    },
+    {
+      "id": "exit",
+      "mode": "act",
+      "hint": "门在那边。准备好了就按 E——外面才是真的。",
+      "goal": { "type": "exit", "value": 1 }
+    }
+  ]
+}
