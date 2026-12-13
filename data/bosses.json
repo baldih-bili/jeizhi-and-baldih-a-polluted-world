@@ -1,0 +1,405 @@
+{
+  "_comment": "6 个 Boss 配置。每个含多阶段（phases），阶段转换时改变速度/伤害/弹幕。全部虚构科幻设定。",
+  "bosses": {
+    "turbine_vine": {
+      "id": "turbine_vine",
+      "name": "涡轮藤蔓",
+      "type": "boss",
+      "color": [
+        90,
+        180,
+        110
+      ],
+      "health": 600,
+      "radius": 42,
+      "speed": 60,
+      "chase_speed": 90,
+      "damage": 22,
+      "detect_range": 700,
+      "attack_range": 90,
+      "attack_cooldown": 1.2,
+      "xp": 100,
+      "phases": [
+        {
+          "hp_ratio": 1.0,
+          "speed_mult": 1.0,
+          "damage_mult": 1.0,
+          "attack": "melee",
+          "desc": "缠绕根系"
+        },
+        {
+          "hp_ratio": 0.6,
+          "speed_mult": 1.2,
+          "damage_mult": 1.3,
+          "attack": "melee_ranged",
+          "desc": "孢子爆发"
+        },
+        {
+          "hp_ratio": 0.3,
+          "speed_mult": 1.4,
+          "damage_mult": 1.6,
+          "attack": "swarm",
+          "desc": "狂暴"
+        }
+      ],
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 5
+        },
+        {
+          "item": "medkit",
+          "chance": 1.0,
+          "amount": 2
+        },
+        {
+          "item": "mod_core",
+          "chance": 1.0,
+          "amount": 1
+        },
+        {
+          "item": "mod_compensator",
+          "chance": 1.0,
+          "amount": 1
+        }
+      ],
+      "sprite": "vine",
+      "sprite_scale": 2.5
+    },
+    "spore_mother": {
+      "id": "spore_mother",
+      "name": "孢子母体",
+      "type": "boss",
+      "color": [
+        130,
+        210,
+        120
+      ],
+      "health": 700,
+      "radius": 46,
+      "speed": 0,
+      "chase_speed": 0,
+      "damage": 20,
+      "detect_range": 620,
+      "attack_range": 380,
+      "attack_cooldown": 1.6,
+      "ranged": true,
+      "projectile_speed": 240,
+      "xp": 120,
+      "phases": [
+        {
+          "hp_ratio": 1.0,
+          "speed_mult": 1.0,
+          "damage_mult": 1.0,
+          "attack": "spread3",
+          "desc": "三向孢子"
+        },
+        {
+          "hp_ratio": 0.5,
+          "speed_mult": 1.0,
+          "damage_mult": 1.3,
+          "attack": "spread5",
+          "desc": "五向孢子"
+        },
+        {
+          "hp_ratio": 0.25,
+          "speed_mult": 1.0,
+          "damage_mult": 1.6,
+          "attack": "spread5_ring",
+          "desc": "环形孢子雨"
+        }
+      ],
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 6
+        },
+        {
+          "item": "radaway",
+          "chance": 1.0,
+          "amount": 3
+        },
+        {
+          "item": "mod_core",
+          "chance": 1.0,
+          "amount": 1
+        },
+        {
+          "item": "mod_purifier",
+          "chance": 1.0,
+          "amount": 1
+        }
+      ],
+      "sprite": "mother",
+      "sprite_scale": 3.0
+    },
+    "pipe_hunter": {
+      "id": "pipe_hunter",
+      "name": "管道猎手",
+      "type": "boss",
+      "color": [
+        200,
+        120,
+        90
+      ],
+      "health": 750,
+      "radius": 38,
+      "speed": 120,
+      "chase_speed": 230,
+      "damage": 26,
+      "detect_range": 800,
+      "attack_range": 80,
+      "attack_cooldown": 0.9,
+      "xp": 140,
+      "phases": [
+        {
+          "hp_ratio": 1.0,
+          "speed_mult": 1.0,
+          "damage_mult": 1.0,
+          "attack": "lunge",
+          "desc": "突刺"
+        },
+        {
+          "hp_ratio": 0.55,
+          "speed_mult": 1.25,
+          "damage_mult": 1.3,
+          "attack": "lunge_dash",
+          "desc": "连续突刺"
+        },
+        {
+          "hp_ratio": 0.25,
+          "speed_mult": 1.5,
+          "damage_mult": 1.6,
+          "attack": "ambush",
+          "desc": "隐匿伏击"
+        }
+      ],
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 6
+        },
+        {
+          "item": "medkit",
+          "chance": 1.0,
+          "amount": 2
+        },
+        {
+          "item": "mod_barrel",
+          "chance": 1.0,
+          "amount": 1
+        },
+        {
+          "item": "mod_silencer",
+          "chance": 1.0,
+          "amount": 1
+        }
+      ],
+      "sprite": "mutant_dog",
+      "sprite_scale": 2.5
+    },
+    "radiation_behemoth": {
+      "id": "radiation_behemoth",
+      "name": "辐射巨兽",
+      "type": "boss",
+      "color": [
+        220,
+        90,
+        60
+      ],
+      "health": 950,
+      "radius": 54,
+      "speed": 65,
+      "chase_speed": 110,
+      "damage": 34,
+      "detect_range": 720,
+      "attack_range": 110,
+      "attack_cooldown": 1.3,
+      "xp": 180,
+      "phases": [
+        {
+          "hp_ratio": 1.0,
+          "speed_mult": 1.0,
+          "damage_mult": 1.0,
+          "attack": "slam",
+          "desc": "重砸"
+        },
+        {
+          "hp_ratio": 0.6,
+          "speed_mult": 1.2,
+          "damage_mult": 1.35,
+          "attack": "slam_burst",
+          "desc": "震荡波"
+        },
+        {
+          "hp_ratio": 0.3,
+          "speed_mult": 1.45,
+          "damage_mult": 1.7,
+          "attack": "charge",
+          "desc": "冲锋"
+        }
+      ],
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 8
+        },
+        {
+          "item": "medkit",
+          "chance": 1.0,
+          "amount": 3
+        },
+        {
+          "item": "mod_sight",
+          "chance": 1.0,
+          "amount": 1
+        },
+        {
+          "item": "mod_rad_converter",
+          "chance": 1.0,
+          "amount": 1
+        }
+      ],
+      "sprite": "behemoth",
+      "sprite_scale": 3.5
+    },
+    "rogue_security": {
+      "id": "rogue_security",
+      "name": "失控安保",
+      "type": "boss",
+      "color": [
+        150,
+        170,
+        200
+      ],
+      "health": 850,
+      "radius": 40,
+      "speed": 100,
+      "chase_speed": 190,
+      "damage": 28,
+      "detect_range": 850,
+      "attack_range": 420,
+      "attack_cooldown": 1.1,
+      "ranged": true,
+      "projectile_speed": 380,
+      "xp": 200,
+      "phases": [
+        {
+          "hp_ratio": 1.0,
+          "speed_mult": 1.0,
+          "damage_mult": 1.0,
+          "attack": "burst",
+          "desc": "点射"
+        },
+        {
+          "hp_ratio": 0.6,
+          "speed_mult": 1.2,
+          "damage_mult": 1.3,
+          "attack": "spread3",
+          "desc": "三连射"
+        },
+        {
+          "hp_ratio": 0.3,
+          "speed_mult": 1.4,
+          "damage_mult": 1.6,
+          "attack": "suppress",
+          "desc": "弹幕压制"
+        }
+      ],
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 7
+        },
+        {
+          "item": "medkit",
+          "chance": 1.0,
+          "amount": 2
+        },
+        {
+          "item": "mod_grip",
+          "chance": 1.0,
+          "amount": 1
+        },
+        {
+          "item": "mod_thermal",
+          "chance": 1.0,
+          "amount": 1
+        }
+      ],
+      "sprite": "security",
+      "sprite_scale": 2.5
+    },
+    "meltdown_avatar": {
+      "id": "meltdown_avatar",
+      "name": "熔毁化身",
+      "type": "boss",
+      "color": [
+        240,
+        70,
+        90
+      ],
+      "health": 1400,
+      "radius": 58,
+      "speed": 90,
+      "chase_speed": 160,
+      "damage": 40,
+      "detect_range": 900,
+      "attack_range": 150,
+      "attack_cooldown": 1.0,
+      "xp": 300,
+      "phases": [
+        {
+          "hp_ratio": 1.0,
+          "speed_mult": 1.0,
+          "damage_mult": 1.0,
+          "attack": "mixed",
+          "desc": "熔岩冲击"
+        },
+        {
+          "hp_ratio": 0.65,
+          "speed_mult": 1.2,
+          "damage_mult": 1.3,
+          "attack": "ring_slam",
+          "desc": "环形爆发"
+        },
+        {
+          "hp_ratio": 0.35,
+          "speed_mult": 1.4,
+          "damage_mult": 1.6,
+          "attack": "frenzy",
+          "desc": "熔毁狂潮"
+        }
+      ],
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 10
+        },
+        {
+          "item": "medkit",
+          "chance": 1.0,
+          "amount": 4
+        },
+        {
+          "item": "mod_special",
+          "chance": 1.0,
+          "amount": 1
+        },
+        {
+          "item": "mod_overload",
+          "chance": 1.0,
+          "amount": 1
+        }
+      ],
+      "sprite": "behemoth",
+      "sprite_scale": 3.5
+    }
+  }
+}
