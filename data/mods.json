@@ -1,0 +1,131 @@
+{
+  "_comment": "武器改装件库。slot: barrel(枪管)/core(能量核心)/sight(瞄具)/grip(握把·弹匣)/special(特殊)。stats 为对武器基础属性的加法修正（负值 = 降低），由 WeaponState.stat() 叠加并在工作台实时刷新；effects 为特殊效果，由武器系统/战斗流程读取。属性键：damage 伤害 / bullet_speed 弹速 / spread_degrees 散布(°) / recoil 后坐力 / fire_rate 射击间隔(秒，负=更快) / reload_time 换弹时长(秒) / magazine_size 弹匣容量 / reserve_bonus 备弹加成 / range 有效射程(px) / noise_radius 开火噪音半径(px) / pellets 弹丸数 / heat_gain 过热累积。",
+  "slots": ["barrel", "core", "sight", "grip", "special"],
+  "mods": [
+    {
+      "id": "mod_compensator", "name": "补偿器", "slot": "barrel", "tier": 1,
+      "color": [190, 200, 210],
+      "stats": {"recoil": -1.8, "spread_degrees": -0.4},
+      "desc": "枪口制退结构：后坐力 -1.8，散布 -0.4°，连射时准星不再乱跳。"
+    },
+    {
+      "id": "mod_silencer", "name": "消音器", "slot": "barrel", "tier": 2,
+      "color": [120, 150, 165],
+      "stats": {"noise_radius": -300, "damage": -2, "bullet_speed": -100},
+      "desc": "抑制器：开火噪音半径 -300（敌人更晚发现你），代价是伤害 -2、弹速 -100。"
+    },
+    {
+      "id": "mod_barrel", "name": "加长枪管", "slot": "barrel", "tier": 2,
+      "color": [180, 205, 225],
+      "stats": {"damage": 6, "range": 320, "bullet_speed": 180, "spread_degrees": -0.5, "recoil": 0.3},
+      "desc": "延长膛线：伤害 +6、射程 +320、弹速 +180、散布 -0.5°，但枪口更翘（后坐力 +0.3）。"
+    },
+    {
+      "id": "mod_scatter_barrel", "name": "散射枪管", "slot": "barrel", "tier": 2,
+      "color": [225, 170, 120],
+      "stats": {"pellets": 2, "spread_degrees": 2.6, "damage": -3, "range": -220},
+      "desc": "开口枪管：弹丸 +2 发，近身糊脸极强；代价是散布 +2.6°、射程 -220。"
+    },
+
+    {
+      "id": "mod_red_dot", "name": "红点瞄准镜", "slot": "sight", "tier": 1,
+      "color": [235, 120, 110],
+      "stats": {"spread_degrees": -1.2},
+      "desc": "红色光点快速对位：散布 -1.2°，中距离点射更稳。"
+    },
+    {
+      "id": "mod_thermal", "name": "热成像仪", "slot": "sight", "tier": 3,
+      "color": [255, 150, 70],
+      "stats": {"spread_degrees": -0.3},
+      "effects": {"thermal_highlight": true},
+      "desc": "热源成像：辐射区内的变异体被高温轮廓高亮（穿雾可见），便于提前交火。"
+    },
+    {
+      "id": "mod_rad_scope", "name": "辐射透视仪", "slot": "sight", "tier": 3,
+      "color": [120, 235, 190],
+      "effects": {"reveal_sources": 480},
+      "desc": "辐射成像：可透过薄墙看见 480px 内的高辐射源（青色虚环标记）。"
+    },
+    {
+      "id": "mod_sight", "name": "精密瞄具", "slot": "sight", "tier": 1,
+      "color": [140, 230, 180],
+      "stats": {"spread_degrees": -0.8},
+      "desc": "精密准星：散布 -0.8°。"
+    },
+
+    {
+      "id": "mod_hi_cap", "name": "高容量电池", "slot": "core", "tier": 2,
+      "color": [120, 200, 255],
+      "stats": {"magazine_size": 8, "reload_time": 0.2},
+      "desc": "大容量储能：弹匣 +8 发，但换弹更笨重（+0.2s）。"
+    },
+    {
+      "id": "mod_overload", "name": "过载核心", "slot": "core", "tier": 3,
+      "color": [255, 110, 70],
+      "stats": {"fire_rate": -0.08, "heat_gain": 2.2, "spread_degrees": 0.9, "recoil": 0.5},
+      "desc": "超频放电：射速大幅提升（间隔 -0.08s），但过热累积 ×3、散布 +0.9°、后坐力 +0.5。"
+    },
+    {
+      "id": "mod_stable_core", "name": "稳定核心", "slot": "core", "tier": 2,
+      "color": [150, 215, 235],
+      "stats": {"spread_degrees": -1.0, "fire_rate": 0.02},
+      "desc": "稳流输出：散布 -1.0°，射速略降（间隔 +0.02s）。"
+    },
+    {
+      "id": "mod_core", "name": "裂变核心", "slot": "core", "tier": 1,
+      "color": [255, 160, 60],
+      "stats": {"damage": 6, "bullet_speed": 150},
+      "desc": "增强放电：伤害 +6、弹速 +150。"
+    },
+
+    {
+      "id": "mod_quick_mag", "name": "快速弹匣", "slot": "grip", "tier": 2,
+      "color": [235, 225, 140],
+      "stats": {"reload_time": -0.6},
+      "desc": "速拔弹匣：换弹时间 -0.6s，弹匣打空也没那么致命。"
+    },
+    {
+      "id": "mod_ext_mag", "name": "扩容弹匣", "slot": "grip", "tier": 2,
+      "color": [200, 190, 150],
+      "stats": {"reserve_bonus": 160, "magazine_size": 2},
+      "desc": "大容量弹匣：备弹上限 +160、弹匣 +2 发，长时间作战不断粮。"
+    },
+    {
+      "id": "mod_vert_grip", "name": "垂直握把", "slot": "grip", "tier": 1,
+      "color": [175, 160, 140],
+      "stats": {"recoil": -1.0, "spread_degrees": 0.25},
+      "desc": "垂直前握：后坐力收敛 -1.0，代价是散布 +0.25°。"
+    },
+    {
+      "id": "mod_grip", "name": "稳定握把", "slot": "grip", "tier": 1,
+      "color": [210, 180, 140],
+      "stats": {"recoil": -1.0, "fire_rate": -0.02},
+      "desc": "稳定握把：后坐力 -1.0、射速略增（间隔 -0.02s）。"
+    },
+
+    {
+      "id": "mod_lifesteal", "name": "吸血模块", "slot": "special", "tier": 3,
+      "color": [235, 80, 110],
+      "effects": {"lifesteal": 4.0},
+      "desc": "生物能回收：每次击杀恢复 4 点生命。"
+    },
+    {
+      "id": "mod_purifier", "name": "净化模块", "slot": "special", "tier": 3,
+      "color": [110, 235, 175],
+      "effects": {"cleanse": 20.0},
+      "desc": "滤芯回路：每次击杀降低 20 点污染值。"
+    },
+    {
+      "id": "mod_rad_converter", "name": "辐射转化器", "slot": "special", "tier": 4,
+      "color": [165, 120, 255],
+      "effects": {"rad_to_damage": 0.02},
+      "desc": "把侵入体内的辐射转成弹药动能：每累积 1 点污染，伤害 +2%（上限 +60%），停手后逐步衰减。"
+    },
+    {
+      "id": "mod_special", "name": "裂变涂层", "slot": "special", "tier": 1,
+      "color": [240, 90, 140],
+      "stats": {"damage": 10},
+      "desc": "裂变涂层：伤害 +10。"
+    }
+  ]
+}
