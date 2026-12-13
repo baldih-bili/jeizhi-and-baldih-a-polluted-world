@@ -1,0 +1,161 @@
+{
+  "_comment": "开场演出（INTRO_CINEMATIC）的全部时间与观感参数。改这里就能调节奏，不用碰代码。时间单位：秒。流程：4 台红色 控制棒控制棒驱动机构蓄力（红光闪烁 + 聚能）→ 蓄力音效放完的瞬间 4 道红激光齐射汇聚到屏幕中央 → 白屏 + 剧烈震屏 → 中心凝成反应堆核心 → 2 道蓝色 冷却回路锁定 → 提示「冷却回路已接通，前往控制室确认堆芯参数」→ 溶解到真实地图。",
+  "total": 14.4,
+  "timeline": {
+    "_comment": "power_on=四台 PL 全部通电完成；charge_end=蓄力满且四道 PL 同时发射（应等于蓄力音效时长）；impact=光束抵达中心（白屏+震屏）；core=核心开始成形；sl_lock=两道蓝色 冷却回路锁定；text_in=任务提示淡入；reveal=开始溶解到真实地图；ui_in/ui_full=HUD 淡入区间；end=解除输入锁。",
+    "power_on": 1.4,
+    "charge_end": 8.85,
+    "impact": 9.05,
+    "core": 9.16,
+    "sl_lock": 11.3,
+    "text_in": 11.9,
+    "reveal": 13.05,
+    "ui_in": 13.2,
+    "ui_full": 13.95,
+    "end": 14.4
+  },
+  "pl": {
+    "_comment": "4 台红色 控制棒功率控制棒驱动机构。spots 是相对屏幕中心的偏移（单位=半个屏幕），从四角指向中央。",
+    "color": [
+      255,
+      74,
+      58
+    ],
+    "glow": [
+      255,
+      132,
+      96
+    ],
+    "core": [
+      255,
+      232,
+      222
+    ],
+    "spots": [
+      [
+        -0.62,
+        -0.46
+      ],
+      [
+        0.62,
+        -0.46
+      ],
+      [
+        -0.62,
+        0.46
+      ],
+      [
+        0.62,
+        0.46
+      ]
+    ],
+    "labels": [
+      "控制棒1",
+      "控制棒2",
+      "控制棒3",
+      "控制棒4"
+    ],
+    "muzzle_r": 17,
+    "housing_len": 96,
+    "housing_half_w": 22,
+    "beam_width": 11,
+    "poweron_start": 0.35,
+    "poweron_step": 0.24,
+    "spark_count": 7
+  },
+  "sl": {
+    "_comment": "2 台蓝色 冷却回路激光：在左右两侧（控制棒阵列旁边），锁定后向核心注入两道稳定光束。",
+    "color": [
+      86,
+      168,
+      255
+    ],
+    "glow": [
+      156,
+      210,
+      255
+    ],
+    "core": [
+      170,
+      214,
+      255
+    ],
+    "spots": [
+      [
+        -0.8,
+        0.0
+      ],
+      [
+        0.8,
+        0.0
+      ]
+    ],
+    "labels": [
+      "冷却回路1",
+      "冷却回路2"
+    ],
+    "muzzle_r": 13,
+    "housing_len": 74,
+    "housing_half_w": 16,
+    "beam_width": 5
+  },
+  "core": {
+    "_comment": "汇聚成的反应堆核心：裸芯（没有外壳）—— 等离子球 + 日冕 + 变形光斑。radius=几何基准半径（冷却回路笼按它缩放），inner_ratio=球半径相对它（越大球越大）。",
+    "radius": 92,
+    "inner_ratio": 0.82,
+    "hot": [
+      255,
+      238,
+      224
+    ],
+    "rays": 16
+  },
+  "render": {
+    "_comment": "绘制相关的观感参数（v7.10 重做激光/核心）。bloom=加色辉光：div 越大范围越小、strength 越大越亮；beam.layers=每道光束叠几层渐变（越多截面越平滑，越费）；beam.jitter=中心线抖动幅度（相对宽度）。",
+    "bloom": {
+      "enabled": true,
+      "div": 22,
+      "strength": 0.34
+    },
+    "beam": {
+      "layers": 10,
+      "points": 7,
+      "jitter": 0.34
+    }
+  },
+  "flash": {
+    "_comment": "撞击瞬间的白屏：rise 冲到峰值，hold 保持，fade 淡出。",
+    "color": [
+      255,
+      255,
+      255
+    ],
+    "rise": 0.06,
+    "hold": 0.16,
+    "fade": 0.95
+  },
+  "shake": {
+    "_comment": "stage_amp=演出层最大抖动像素；world_amp=切入真实地图时交给摄像机的震动。",
+    "stage_amp": 22.0,
+    "stage_ramp": 0.55,
+    "world_amp": 10.0,
+    "world_duration": 0.45,
+    "world_freq": 38.0
+  },
+  "temp_ui": {
+    "_comment": "整个流程中屏幕上方常驻的反应堆温度面板。",
+    "label": "反应堆温度",
+    "hint": "持续上升 · 无法停机",
+    "fallback": 300.0
+  },
+  "texts": {
+    "title": "冷却回路已接通",
+    "sub": "前往控制室确认堆芯参数",
+    "toast": "冷却回路已接通，前往控制室确认堆芯参数"
+  },
+  "sfx": {
+    "charge": "intro_pl_charge",
+    "fire": "intro_pl_fire",
+    "core": "intro_core"
+  }
+}
