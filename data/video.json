@@ -1,0 +1,430 @@
+{
+ "_comment": "联机视频演出（v7.8）。视频文件体积大，不进 exe 也不进 git 仓库：首次需要时由 video_assets 从 Gitee Release 下载到 assets/video/。缺文件 / 缺 ffmpeg 时自动回退到原有演出（INTRO / 护盾破裂震动），绝不卡住对局。v7.13 起联机开场**固定用视频**，从 startup_pool 里等概率挑一段。",
+ "enabled": true,
+ "decode_width": 1280,
+ "prefetch": 6,
+ "fps": 24,
+ "videos": {
+  "mt_start": {
+   "name": "启动动画 A",
+   "file": "assets/video/mt_start.mp4",
+   "audio": "assets/video/mt_start.wav",
+   "size": [
+    1280,
+    590
+   ],
+   "duration": 105.19,
+   "title": "RBMK-4号机组 · 启动序列",
+   "lan_only": true
+  },
+  "mt_shutdown": {
+   "name": "护盾破裂",
+   "file": "assets/video/mt_shutdown.mp4",
+   "audio": "assets/video/mt_shutdown.wav",
+   "size": [
+    1280,
+    590
+   ],
+   "duration": 45.51,
+   "title": "控制棒阵列过载 · 护盾破裂",
+   "lan_only": true
+  },
+  "mt_start2": {
+   "name": "启动动画 B",
+   "file": "assets/video/mt_start2.mp4",
+   "audio": "assets/video/mt_start2.wav",
+   "size": [
+    1280,
+    590
+   ],
+   "duration": 137.46,
+   "title": "RBMK-4号机组 · 启动序列 II",
+   "lan_only": true
+  }
+ },
+ "_manifest_comment": "下载源：Gitee Release 附件直链（videos-1 这个 Release 单独放两段视频 + wav）。size/sha256 由 tools/prepare_videos.py 写入。",
+ "manifest": {
+  "enabled": true,
+  "base": "https://gitee.com/jiezhi-bililbli/a-polluted-world/releases/download/videos-2/",
+  "files": [
+   {
+    "name": "ffmpeg.zip",
+    "size": 38723153,
+    "sha256": "64a934a4dffcafe1ec6c574b4a95c24490c6eb0d5b85d9fcebbf7044640d1fdb",
+    "unzip": "ffmpeg.exe",
+    "_comment": "解码器单独打包成 zip（100MB → 37MB），下载后解出 ffmpeg.exe",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "ffmpeg.zip.0000.shard",
+      "size": 4194304,
+      "sha256": "b110461e69a9e5e771681954ec6945ba89197f1641cdb494ccab0c2b4a399890"
+     },
+     {
+      "i": 1,
+      "name": "ffmpeg.zip.0001.shard",
+      "size": 4194304,
+      "sha256": "9c965618e31e3212507f339db32943d7312400e11edf2d79f6f2c37a3c9cf014"
+     },
+     {
+      "i": 2,
+      "name": "ffmpeg.zip.0002.shard",
+      "size": 4194304,
+      "sha256": "37a9d9edaab231cf09ddefd3822cc0410349d481687c59a862baf4bb231aad1f"
+     },
+     {
+      "i": 3,
+      "name": "ffmpeg.zip.0003.shard",
+      "size": 4194304,
+      "sha256": "5bfe3d416d4c77961511e6e73c113469581a005c3aaf3e4db645ace18fc67f04"
+     },
+     {
+      "i": 4,
+      "name": "ffmpeg.zip.0004.shard",
+      "size": 4194304,
+      "sha256": "4d311cbd3bba4d34e5a4d5e868e1125e0eab61b22f50e514317c386014dcb427"
+     },
+     {
+      "i": 5,
+      "name": "ffmpeg.zip.0005.shard",
+      "size": 4194304,
+      "sha256": "14f443023fb200134ec55069a3fd696185a77e9db18f5335e4887fc7adb7ff9d"
+     },
+     {
+      "i": 6,
+      "name": "ffmpeg.zip.0006.shard",
+      "size": 4194304,
+      "sha256": "4c1f902acb1deeacc989d5a1aecdf45aa9bd7a5a457248da4c68c9f432ecc1ab"
+     },
+     {
+      "i": 7,
+      "name": "ffmpeg.zip.0007.shard",
+      "size": 4194304,
+      "sha256": "3976b67da94e88bff646b8b4e22accfd4836c0b6883ab528f3c64cc9a4da0de4"
+     },
+     {
+      "i": 8,
+      "name": "ffmpeg.zip.0008.shard",
+      "size": 4194304,
+      "sha256": "77264277c12046d4b549a70689c240d7f84511f891de2b0a25c0ecb10a4dd2a6"
+     },
+     {
+      "i": 9,
+      "name": "ffmpeg.zip.0009.shard",
+      "size": 974417,
+      "sha256": "6e29e017933932d1c1455e6b4ebf41b7fa09efd41e9a6b0de280b21e2694433e"
+     }
+    ]
+   },
+   {
+    "name": "mt_start.mp4",
+    "size": 35731168,
+    "sha256": "e902d06eb6090caaadc3ece3e9a7a41ff356bc0c77335db2c5726896f9379e57",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "mt_start.mp4.0000.shard",
+      "size": 4194304,
+      "sha256": "5c5bed6931e376661fba88e6b056615058c94e60f021233a37c73b043ae2e695"
+     },
+     {
+      "i": 1,
+      "name": "mt_start.mp4.0001.shard",
+      "size": 4194304,
+      "sha256": "89e6e61b8be4e2ac37d604866743ca53d709d478b2cda675581a32e634e52787"
+     },
+     {
+      "i": 2,
+      "name": "mt_start.mp4.0002.shard",
+      "size": 4194304,
+      "sha256": "abdcc257059d4df0598737ac115a7879b8f497f537e669c8287b5bc9951ef91d"
+     },
+     {
+      "i": 3,
+      "name": "mt_start.mp4.0003.shard",
+      "size": 4194304,
+      "sha256": "ae4944180decd818ebba528c5c8053ea59e2995394efeb68759d9c4f69a7f654"
+     },
+     {
+      "i": 4,
+      "name": "mt_start.mp4.0004.shard",
+      "size": 4194304,
+      "sha256": "3582e38c7454e2ba6d61ff9b566cfb5e7cd6aa8374273a5514f91e941dc68102"
+     },
+     {
+      "i": 5,
+      "name": "mt_start.mp4.0005.shard",
+      "size": 4194304,
+      "sha256": "c37fb774b1157d1cc251d0b83fb393b485907273092fa5dbcbaf172bb42e0640"
+     },
+     {
+      "i": 6,
+      "name": "mt_start.mp4.0006.shard",
+      "size": 4194304,
+      "sha256": "37cc317bc1c84206d4ec3c5081303acdfb1ded2180c93bbe67061bb4d4fc35cb"
+     },
+     {
+      "i": 7,
+      "name": "mt_start.mp4.0007.shard",
+      "size": 4194304,
+      "sha256": "94f45266c94c0403d020888b43234ae23fc79ae355b2468ebd6c48934c7e3cf2"
+     },
+     {
+      "i": 8,
+      "name": "mt_start.mp4.0008.shard",
+      "size": 2176736,
+      "sha256": "ccfc4a97c67ae3c2d77a009c5664ea1c32a488e8b71ef03c17cff611ce46a1e1"
+     }
+    ]
+   },
+   {
+    "name": "mt_start.wav",
+    "size": 9273422,
+    "sha256": "71df324cbf8651f3f405d74d0568ed297289470ba52e5917b4bc99811536e718",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "mt_start.wav.0000.shard",
+      "size": 4194304,
+      "sha256": "9ca0b30d87b779d5ae1a7cc17c8e3095528fcb19545e622ec61348f96b394675"
+     },
+     {
+      "i": 1,
+      "name": "mt_start.wav.0001.shard",
+      "size": 4194304,
+      "sha256": "bac9e24dc7979c15c975e537de67e8cc2b2103dd3daf8b4e3af277787c34f869"
+     },
+     {
+      "i": 2,
+      "name": "mt_start.wav.0002.shard",
+      "size": 884814,
+      "sha256": "e25d8e8253012dfab65ae06431a7fd44e42ac86ca623fef70267846acd6f32b0"
+     }
+    ]
+   },
+   {
+    "name": "mt_start2.mp4",
+    "size": 40025402,
+    "sha256": "36395d8043be77b183547ffe388a06f1aff2cee32a8b67e90669ea4e1d483ec0",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "mt_start2.mp4.0000.shard",
+      "size": 4194304,
+      "sha256": "3eda67563c2f13b9b28d177f73de5ee1a12b618f5d6cd775ad2907f052487ad4"
+     },
+     {
+      "i": 1,
+      "name": "mt_start2.mp4.0001.shard",
+      "size": 4194304,
+      "sha256": "4352c1c304902adf79e9f5397bf3493def390066ca9ecd0cd1e5f30f5eca9c35"
+     },
+     {
+      "i": 2,
+      "name": "mt_start2.mp4.0002.shard",
+      "size": 4194304,
+      "sha256": "b585be049cd4b206a6525bfa8b11b74e65fa75c1d53124b5b78838e44a107d92"
+     },
+     {
+      "i": 3,
+      "name": "mt_start2.mp4.0003.shard",
+      "size": 4194304,
+      "sha256": "2db035483c9a9f2d3f8ae0c029bb1a78492e0621fdadbfb80a4a2cf3d8a29077"
+     },
+     {
+      "i": 4,
+      "name": "mt_start2.mp4.0004.shard",
+      "size": 4194304,
+      "sha256": "d583488b36179a201e50bc6dfba8cb90662ee1e0af499616ad8ea0a867e9deae"
+     },
+     {
+      "i": 5,
+      "name": "mt_start2.mp4.0005.shard",
+      "size": 4194304,
+      "sha256": "239fe39584aa1dcf202d7dc5c7d00458a4a909203f9c8811e0797db2ed27c813"
+     },
+     {
+      "i": 6,
+      "name": "mt_start2.mp4.0006.shard",
+      "size": 4194304,
+      "sha256": "3c5f8b04f1241cfcebcbdbe47dec473ffbe1e384246c79a61ff8b573400e2e86"
+     },
+     {
+      "i": 7,
+      "name": "mt_start2.mp4.0007.shard",
+      "size": 4194304,
+      "sha256": "0eabc14406113c4ebf7194e935cd3fd4b0eb4fc6bcf868f845e23721d0904763"
+     },
+     {
+      "i": 8,
+      "name": "mt_start2.mp4.0008.shard",
+      "size": 4194304,
+      "sha256": "8300f8f2a699d023d8831e3629e68a70e9543c90ff0992cad649f62eb5cbc4af"
+     },
+     {
+      "i": 9,
+      "name": "mt_start2.mp4.0009.shard",
+      "size": 2276666,
+      "sha256": "fa640f490c6dc40cb863c9e1a6175b2708350a6e17560534df1ecc01861b5cc5"
+     }
+    ]
+   },
+   {
+    "name": "mt_start2.wav",
+    "size": 12120142,
+    "sha256": "4b6881e6458835d74977836e52f990bd03147ada983e3e33150c46c97a834dc1",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "mt_start2.wav.0000.shard",
+      "size": 4194304,
+      "sha256": "ec5c502556c6ddbfbd1e25450576fc954ceac8eb2af51c06ea956ac0e5214a27"
+     },
+     {
+      "i": 1,
+      "name": "mt_start2.wav.0001.shard",
+      "size": 4194304,
+      "sha256": "9e4ee0f84887f2cbaf8c0097b65fda86f46e334f724f044fc56d4aa5a0dc7ce0"
+     },
+     {
+      "i": 2,
+      "name": "mt_start2.wav.0002.shard",
+      "size": 3731534,
+      "sha256": "ea5a1ae5380eee6dfecc888a1476b5cfda446efbcab242a5b7f826641437042a"
+     }
+    ]
+   },
+   {
+    "name": "mt_shutdown.mp4",
+    "size": 60225393,
+    "sha256": "360c050e97641ab773dd2a6f31e0add25ea29dec3a32cbad27ac39581c417557",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "mt_shutdown.mp4.0000.shard",
+      "size": 4194304,
+      "sha256": "468baf19ba6a4dfcefa5e89e75fd5178df772f709ed16624d91caf2d34285fc0"
+     },
+     {
+      "i": 1,
+      "name": "mt_shutdown.mp4.0001.shard",
+      "size": 4194304,
+      "sha256": "862bed3d63d8f61bf8dc0678fb3adae3d90a94b98f3e4ca0e9557b9b5143b1b3"
+     },
+     {
+      "i": 2,
+      "name": "mt_shutdown.mp4.0002.shard",
+      "size": 4194304,
+      "sha256": "bda54740862dbf53b2aa44f914c4c1bde59e66aa78c4ef4b6f588b48ccd20759"
+     },
+     {
+      "i": 3,
+      "name": "mt_shutdown.mp4.0003.shard",
+      "size": 4194304,
+      "sha256": "30e4fb2fff6fee5448ddb4ac45b575f87c7f188b532f4a9aefaaa7af13c816ba"
+     },
+     {
+      "i": 4,
+      "name": "mt_shutdown.mp4.0004.shard",
+      "size": 4194304,
+      "sha256": "77a69ec52490eb780056f15d42deb07ac67b7b2d82d10c5b56908743e3265568"
+     },
+     {
+      "i": 5,
+      "name": "mt_shutdown.mp4.0005.shard",
+      "size": 4194304,
+      "sha256": "256cc9174c31e819dab8548560aa060401421953d84f4d5d280767dd88bfff51"
+     },
+     {
+      "i": 6,
+      "name": "mt_shutdown.mp4.0006.shard",
+      "size": 4194304,
+      "sha256": "6f0d37397835a7248d2bcf52742ecc6c9f1eb4d855df8af58b7eccfd5dad7613"
+     },
+     {
+      "i": 7,
+      "name": "mt_shutdown.mp4.0007.shard",
+      "size": 4194304,
+      "sha256": "b9c9ff5717f72a6c8115e2efdfc35b4abc902728d1dfa4febb802b876bb1b304"
+     },
+     {
+      "i": 8,
+      "name": "mt_shutdown.mp4.0008.shard",
+      "size": 4194304,
+      "sha256": "c754e626c604c4cea849cf628b804a50c3c0110d441b32ed0541ad04979472e2"
+     },
+     {
+      "i": 9,
+      "name": "mt_shutdown.mp4.0009.shard",
+      "size": 4194304,
+      "sha256": "91e20c9c66887d1c38da807bd980cc0fbb91d6bbd3b20052d8eb5e57dba40d3e"
+     },
+     {
+      "i": 10,
+      "name": "mt_shutdown.mp4.0010.shard",
+      "size": 4194304,
+      "sha256": "38ba5985d67ed554444481493a73a4e385e29e55c2a3bd0b2e7154146cb7b39b"
+     },
+     {
+      "i": 11,
+      "name": "mt_shutdown.mp4.0011.shard",
+      "size": 4194304,
+      "sha256": "2315918e442f5a4c82a79ae7bc03fd5f69595dbcc45be86683cf240798a08d5c"
+     },
+     {
+      "i": 12,
+      "name": "mt_shutdown.mp4.0012.shard",
+      "size": 4194304,
+      "sha256": "4408f8690e6e265353eb1ba6807d76fafeef025981ece50c24edc831153e97ad"
+     },
+     {
+      "i": 13,
+      "name": "mt_shutdown.mp4.0013.shard",
+      "size": 4194304,
+      "sha256": "f29e7ceb7a6c888e6fa69f3e4f29063ebdd216ceb59e8541448e6fa137601f3f"
+     },
+     {
+      "i": 14,
+      "name": "mt_shutdown.mp4.0014.shard",
+      "size": 1505137,
+      "sha256": "53e06128d535c3c0bcaeaf5c6730b4488e904a6707fdf681672d0a537047c80e"
+     }
+    ]
+   },
+   {
+    "name": "mt_shutdown.wav",
+    "size": 4010062,
+    "sha256": "ba289151c6bf5c968560e5acfbc4ecfb6e5fa9f99fb904fd8cd9b5c63805ceb8",
+    "shard": 4194304,
+    "shards": [
+     {
+      "i": 0,
+      "name": "mt_shutdown.wav.0000.shard",
+      "size": 4010062,
+      "sha256": "ba289151c6bf5c968560e5acfbc4ecfb6e5fa9f99fb904fd8cd9b5c63805ceb8"
+     }
+    ]
+   }
+  ],
+  "base_v1": "https://gitee.com/jiezhi-bililbli/a-polluted-world/releases/download/videos-1/",
+  "shard": 4194304,
+  "downloader": {
+   "name": "aria2c.exe",
+   "size": 5649408,
+   "sha256": "be2099c214f63a3cb4954b09a0becd6e2e34660b886d4c898d260febfe9d70c2",
+   "version": "1.37.0",
+   "license": "GPLv2"
+  }
+ },
+ "startup_pool": [
+  "mt_start",
+  "mt_start2"
+ ],
+ "_startup_pool_comment": "联机开场轮换池：房主在 START 时掷一次，等概率选一段，全队跟同一段。池里某段的素材缺失会自动跳过；全缺才回退原版 INTRO。"
+}
