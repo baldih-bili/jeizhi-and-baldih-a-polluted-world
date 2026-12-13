@@ -1,0 +1,90 @@
+{
+  "_comment": "反应堆熔毁专属演出（GameState.MELTDOWN_CINEMATIC）的全部数值。时间轴按秒排布，改这里就能调节奏，代码不硬编码。colors 为 RGB。",
+  "total": 14.2,
+  "_timeline_comment": "关键时间点（秒）。顺序必须递增。",
+  "timeline": {
+    "chamber_in": 2.0,
+    "expand_end": 5.0,
+    "collapse_end": 5.9,
+    "hole_in": 6.0,
+    "shock_end": 7.6,
+    "dot_in": 8.0,
+    "blast": 8.5,
+    "white_full": 8.95,
+    "white_hold": 9.7,
+    "white_gone": 10.5,
+    "type_in": 10.6,
+    "end": 14.2
+  },
+  "_fade_comment": "0~2s：游戏画面快速变黑，黑屏上出警告字，1.5 秒后淡出。",
+  "fade": {
+    "to_black": 0.45,
+    "text_in": 0.55,
+    "text_hold": 1.15,
+    "text_out": 1.85,
+    "text": "警告：反应堆核心物理熔毁。",
+    "color": [238, 242, 248]
+  },
+  "_chamber_comment": "2~5s：切到反应堆腔室（灰暗几何背景 + 管道柱），核心从 10px 膨胀到 r_max。",
+  "chamber": {
+    "fade_in": 0.7,
+    "wall": [46, 48, 56],
+    "wall_dark": [28, 30, 36],
+    "floor": [24, 26, 32],
+    "pipe": [58, 62, 72],
+    "pipe_hi": [96, 102, 116],
+    "hazard": [176, 138, 42],
+    "columns": 5,
+    "pipes": 4
+  },
+  "core": {
+    "r_start": 10.0,
+    "r_max": 250.0,
+    "color_cold": [206, 236, 255],
+    "color_hot": [255, 118, 42],
+    "halo_scale": 2.6,
+    "shake": 1.8,
+    "shake_freq": 9.0
+  },
+  "_collapse_comment": "5~6s：光球向内坍缩，画面整体压暗。",
+  "collapse": {
+    "r_end": 16.0,
+    "dim": 0.45,
+    "shake": 3.4,
+    "shake_freq": 22.0
+  },
+  "_hole_comment": "6~8s：冲击波环 + 纯黑圆 + 紫红光晕；镜头剧烈震动。",
+  "hole": {
+    "r": 66.0,
+    "r_pulse": 7.0,
+    "halo_scale": 3.6,
+    "halo_color": [138, 72, 214],
+    "halo_color2": [198, 52, 96],
+    "shock_speed": 900.0,
+    "shock_width": 26,
+    "shake": 7.0,
+    "shake_freq": 34.0,
+    "dot_r": 3.0,
+    "dot_glow": 18.0
+  },
+  "_blast_comment": "8.5s 起：白点爆炸，白色圆迅速盖满全屏。",
+  "blast": {
+    "grow_time": 0.45,
+    "core_white": [255, 255, 255]
+  },
+  "_epilogue_comment": "10.5s 起：白屏褪去，黑屏逐字打出墓志铭。cps = 每秒字数。",
+  "epilogue": {
+    "text": "RBMK-4号机组 已融化。废土，再也无法挽回。",
+    "cps": 9.0,
+    "color": [226, 230, 238],
+    "hold": 1.5
+  },
+  "_sfx_comment": "演出用的一次性音效（assets/audio/sfx/ 下，由 tools/generate_audio.py 程序化生成）。",
+  "sfx": {
+    "rumble": "meltdown_rumble",
+    "implode": "meltdown_implode",
+    "shock": "meltdown_shock",
+    "blast": "meltdown_blast",
+    "tinnitus": "meltdown_tinnitus"
+  }
+}
