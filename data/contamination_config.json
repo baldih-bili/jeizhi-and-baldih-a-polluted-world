@@ -1,0 +1,16 @@
+{
+  "_comment": "污染值系统：0-2000 阈值逻辑。",
+  "max_contamination": 2000,
+  "thresholds": {
+    "no_sprint_from": 1000,
+    "no_sprint_move_speed_multiplier": 0.5,
+    "health_drain_from": 1500,
+    "health_drain_base_dps": 2.0,
+    "health_drain_scaling": 0.004,
+    "faint_at": 2000,
+    "faint_duration_min": 1.0,
+    "faint_duration_max": 3.0,
+    "faint_drain_multiplier": 1.5,
+    "faint_recovery_to": 1900
+  }
+}
