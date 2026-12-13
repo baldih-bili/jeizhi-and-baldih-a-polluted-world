@@ -1,0 +1,23 @@
+{
+  "_comment": "自动更新配置。manifest_url 指向一个 JSON（见文件末尾示例），留空则只提供「打开下载页」的手动更新。",
+  "enabled": false,
+  "check_on_start": false,
+  "check_delay": 1.0,
+  "timeout": 8.0,
+  "auto_download": false,
+
+  "_manifest_url_comment": "清单必须用 raw 稳定地址（不要用跳转后带 signature= 的 CDN 链接）",
+  "manifest_url": "https://gitee.com/jiezhi-bililbli/a-polluted-world/raw/master/update.json",
+
+  "_page_comment": "检测不到更新源时，Enter 会打开这个页面让玩家手动下载（蓝奏云分享页）",
+  "download_page": "https://wwasa.lanzoue.com/b00q1vdg4d",
+  "page_password": "grr6",
+
+  "_manifest_example": {
+    "version": "6.1",
+    "url": "https://gitee.com/xxx/wuran/releases/download/v6.1/wuran-6.1.exe",
+    "size": 31800000,
+    "sha256": "可选：填了就强校验，不填只校验大小与 PE 头",
+    "notes": "修复 xxx"
+  }
+}
