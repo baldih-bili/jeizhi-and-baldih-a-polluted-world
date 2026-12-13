@@ -1,0 +1,8 @@
+{
+  "version": "7.22",
+  "url": "https://gitee.com/jiezhi-bililbli/a-polluted-world/releases/download/v7.22/wuran-7.22.exe",
+  "size": 33105507,
+  "sha256": "81518e7edd8cf8ebc6d149818ffe6ee2df79bf493d3714bd3e41c80ff5a7d6a3",
+  "name": "wuran-7.22.exe",
+  "notes": "素材切 4MB 分片并发下载（8→24 连接自适应，单连接 2MB/s → 聚合 30MB/s+）；修复跳过下载后再启动必报错（源站忽略 Range 时不再追加残片）；首次启动顺带取回 aria2，重启一次后由它接管，失败自动回退；重启同 exe 同目录、无参数、清测试环境变量，联机与更新不受影响"
+}
