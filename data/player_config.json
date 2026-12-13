@@ -1,0 +1,50 @@
+{
+  "_comment": "手感参数汇总。修改后游戏中按 F5 热重载，无需重启。options 为设置界面可调项（实时生效并写回本文件）。",
+  "options": {
+    "_comment": "设置界面可调项。修改后立即生效并保存到本文件。quality: high/medium/low 影响粒子数量与自发光。",
+    "mouse_sensitivity": 26.0,
+    "move_speed_mult": 2.0,
+    "camera_zoom": 1.6,
+    "master_volume": 1.0,
+    "bgm_volume": 1.0,
+    "sfx_volume": 1.0,
+    "quality": "high",
+    "show_log": false
+  },
+  "player": {
+    "move_speed": 260.0,
+    "sprint_speed": 400.0,
+    "radius": 14.0,
+    "max_health": 100.0,
+    "view_hysteresis_deg": 12.0
+  },
+  "gun": {
+    "_comment": "武器挂点与手感。grip_forward=握把沿瞄准方向前移(px)；后坐力由 weapons.json 的 recoil 决定，这里只给回弹速度与换弹表演。",
+    "grip_forward": 3.0,
+    "grip_side": 3.0,
+    "grip_down": 1.5,
+    "recoil_recover": 13.0,
+    "reload_dip": 5.0,
+    "reload_spin": 26.0,
+    "default_muzzle_len": 15.0
+  },
+  "camera": {
+    "follow_smoothing": 0.12,
+    "_comment": "follow_smoothing 越小跟随越软；zoom 是默认缩放（设置界面可调，以 options.camera_zoom 为准）；clamp_to_bounds=false 时永远把玩家钉在屏幕正中；free_ratio 是「完全跟随」的判定倍数——地图边长不足 视口×free_ratio 时摄像机不再夹边界（玩家永远居中，地图外用设施外壳渲染）。",
+    "zoom": 1.6,
+    "clamp_to_bounds": true,
+    "free_ratio": 4.0
+  },
+  "mouse": {
+    "_comment": "瞄准响应平滑度：越大准星跟手越快，设 30+ 近似即时瞄准。",
+    "sensitivity": 25.0
+  },
+  "weapon": {
+    "bullet_speed": 1200.0,
+    "fire_rate": 0.22,
+    "reload_time": 1.5,
+    "spread_degrees": 3.0,
+    "damage": 20.0,
+    "magazine_size": 12
+  }
+}
