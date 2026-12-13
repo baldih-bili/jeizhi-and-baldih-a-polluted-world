@@ -1,0 +1,354 @@
+{
+  "_comment": "音频总配置。盖格计数滴答为概率随机触发（非固定计时器）：tick_rate = max_tick_rate * (radiation / reference)，每帧以 tick_rate * dt 的概率触发。BGM/环境音为 numpy 程序化合成的 WAV（tools/generate_audio.py），路径全部配置化。",
+  "master_volume": 1.0,
+  "geiger": {
+    "enabled": true,
+    "reference": 2000.0,
+    "max_tick_rate": 22.0,
+    "min_interval": 0.028,
+    "instant_rate_gain": 10.0,
+    "noise_ratio": 0.62,
+    "_bands_comment": "按有效辐射值分频段：辐射越高，音色越低沉厚重、音量越大。max 为该段上限（含）。",
+    "bands": [
+      {
+        "max": 400,
+        "freq": 2650,
+        "dur_ms": 6,
+        "vol": 0.45
+      },
+      {
+        "max": 900,
+        "freq": 2250,
+        "dur_ms": 7,
+        "vol": 0.58
+      },
+      {
+        "max": 1400,
+        "freq": 1800,
+        "dur_ms": 8,
+        "vol": 0.7
+      },
+      {
+        "max": 2000,
+        "freq": 1450,
+        "dur_ms": 10,
+        "vol": 0.82
+      }
+    ]
+  },
+  "alarm": {
+    "_comment": "靠近放射源（源强度 source_rate 超过阈值）时叠加的高频警报音，循环播放。",
+    "enabled": true,
+    "source_rate_threshold": 40.0,
+    "freq": 3150,
+    "beeps": 6,
+    "beep_ms": 70,
+    "gap_ms": 90,
+    "volume": 0.2
+  },
+  "hum": {
+    "_comment": "高污染耳鸣低鸣（污染值超过阈值时循环）。",
+    "enabled": true,
+    "freq": 88,
+    "duration_ms": 1000,
+    "volume": 0.12,
+    "contamination_threshold": 1500
+  },
+  "sfx": {
+    "_comment": "程序化合成的一次性音效（无需文件）。vol 为音量，freq 为基频，sweep 为频率扫描区间。",
+    "scan": {
+      "freq": 1200,
+      "dur_ms": 260,
+      "vol": 0.26,
+      "sweep": [
+        900,
+        2000
+      ]
+    },
+    "scan_ok": {
+      "freq": 1500,
+      "dur_ms": 180,
+      "vol": 0.24,
+      "sweep": [
+        1500,
+        2400
+      ]
+    },
+    "pickup": {
+      "freq": 1600,
+      "dur_ms": 90,
+      "vol": 0.3
+    },
+    "reload": {
+      "freq": 520,
+      "dur_ms": 120,
+      "vol": 0.28
+    },
+    "impact": {
+      "freq": 300,
+      "dur_ms": 70,
+      "vol": 0.32
+    },
+    "alarm": {
+      "freq": 880,
+      "dur_ms": 300,
+      "vol": 0.34,
+      "sweep": [
+        1400,
+        640
+      ]
+    },
+    "_ui_comment": "UI 音效：菜单上下切换 / 确认 / 取消 / 任务完成 / 购买。",
+    "ui_move": {
+      "freq": 760,
+      "dur_ms": 45,
+      "vol": 0.24
+    },
+    "ui_confirm": {
+      "freq": 1180,
+      "dur_ms": 90,
+      "vol": 0.3,
+      "sweep": [
+        1100,
+        1700
+      ]
+    },
+    "ui_cancel": {
+      "freq": 420,
+      "dur_ms": 90,
+      "vol": 0.26,
+      "sweep": [
+        520,
+        300
+      ]
+    },
+    "quest_done": {
+      "freq": 1320,
+      "dur_ms": 220,
+      "vol": 0.3,
+      "sweep": [
+        1200,
+        2100
+      ]
+    },
+    "buy": {
+      "freq": 900,
+      "dur_ms": 110,
+      "vol": 0.3,
+      "sweep": [
+        900,
+        1500
+      ]
+    }
+  },
+  "bgm": {
+    "_comment": "区域氛围音乐（循环）。mood 由当前区域辐射等级决定；Boss 在场时强制切 boss。切换带淡出淡入。",
+    "enabled": true,
+    "base_dir": "assets/audio/bgm",
+    "fade_ms": 1500,
+    "tracks": {
+      "safe": "bgm_safe.wav",
+      "radiation": "bgm_radiation.wav",
+      "boss": "bgm_boss.wav"
+    },
+    "mood_by_radiation": {
+      "safe": "safe",
+      "low": "radiation",
+      "medium": "radiation",
+      "high": "radiation",
+      "extreme": "radiation"
+    },
+    "boss_mood": "boss",
+    "special": {
+      "_comment": "剧情专用曲。meltdown = 核心熔毁阶段（护盾归零后的倒计时 + 熔毁演出），会压过区域 BGM 一路播到结局。",
+      "meltdown": {
+        "file": "meltdown_theme.wav",
+        "volume": 0.62,
+        "fade_in_ms": 1200,
+        "fade_out_ms": 2600,
+        "loop": true
+      }
+    }
+  },
+  "ambient": {
+    "_comment": "环境音循环层（可多层叠加）。mood_by_radiation 决定该辐射等级区域播放哪些环境层。",
+    "enabled": true,
+    "base_dir": "assets/audio/sfx",
+    "tracks": {
+      "machine": {
+        "file": "amb_machine.wav",
+        "volume": 0.55
+      },
+      "wind": {
+        "file": "amb_wind.wav",
+        "volume": 0.75
+      },
+      "rad_hum": {
+        "file": "amb_rad_hum.wav",
+        "volume": 0.45
+      }
+    },
+    "mood_by_radiation": {
+      "safe": [
+        "wind"
+      ],
+      "low": [
+        "machine",
+        "wind"
+      ],
+      "medium": [
+        "machine"
+      ],
+      "high": [
+        "machine",
+        "rad_hum"
+      ],
+      "extreme": [
+        "rad_hum",
+        "machine"
+      ]
+    }
+  },
+  "sfx_files": {
+    "_comment": "基于文件的一次性音效（由环境事件随机触发）。overheat / shield_alarm / meltdown_alarm 为反应堆警报循环（AudioManager.set_overheat / set_shield_alarm / set_meltdown_alarm，优先级 熔毁 > 护盾 > 过热，同一时刻只循环一个）。",
+    "base_dir": "assets/audio/sfx",
+    "files": {
+      "drip": {
+        "file": "drip.wav",
+        "volume": 0.55
+      },
+      "electric_buzz": {
+        "file": "electric_buzz.wav",
+        "volume": 0.45
+      },
+      "growl": {
+        "file": "growl.wav",
+        "volume": 0.5
+      },
+      "crawl": {
+        "file": "crawl.wav",
+        "volume": 0.45
+      },
+      "overheat": {
+        "file": "overheat.mp3",
+        "volume": 0.7
+      },
+      "shield_alarm": {
+        "file": "shield_alarm.mp3",
+        "volume": 0.8
+      },
+      "meltdown_alarm": {
+        "file": "meltdown_alarm.mp3",
+        "volume": 0.85
+      },
+      "explosion": {
+        "file": "explosion.wav",
+        "volume": 1.0
+      },
+      "blast_crack": {
+        "file": "blast_crack.wav",
+        "volume": 0.7
+      },
+      "fire_laser": {
+        "file": "fire_laser.wav",
+        "volume": 0.62
+      },
+      "fire_rifle": {
+        "file": "fire_rifle.wav",
+        "volume": 0.72
+      },
+      "fire_mg": {
+        "file": "fire_mg.wav",
+        "volume": 0.5
+      },
+      "fire_shotgun": {
+        "file": "fire_shotgun.wav",
+        "volume": 0.8
+      },
+      "fire_rail": {
+        "file": "fire_rail.wav",
+        "volume": 0.72
+      },
+      "fire_arc": {
+        "file": "fire_arc.wav",
+        "volume": 0.55
+      },
+      "meltdown_rumble": {
+        "file": "meltdown_rumble.wav",
+        "volume": 0.95
+      },
+      "meltdown_implode": {
+        "file": "meltdown_implode.wav",
+        "volume": 0.85
+      },
+      "meltdown_shock": {
+        "file": "meltdown_shock.wav",
+        "volume": 0.95
+      },
+      "meltdown_blast": {
+        "file": "meltdown_blast.wav",
+        "volume": 1.0
+      },
+      "meltdown_tinnitus": {
+        "file": "meltdown_tinnitus.wav",
+        "volume": 0.32
+      },
+      "hit_wall": {
+        "file": "hit_wall.wav",
+        "volume": 0.5
+      },
+      "hit_flesh": {
+        "file": "hit_flesh.wav",
+        "volume": 0.6
+      },
+      "crit": {
+        "file": "crit.wav",
+        "volume": 0.7
+      },
+      "empty": {
+        "file": "empty.wav",
+        "volume": 0.55
+      },
+      "intro_start": {
+        "file": "intro_start.wav",
+        "volume": 0.85
+      },
+      "intro_ignite": {
+        "file": "intro_ignite.wav",
+        "volume": 0.8
+      },
+      "intro_launch": {
+        "file": "intro_launch.wav",
+        "volume": 0.7
+      },
+      "intro_boom": {
+        "file": "intro_boom.wav",
+        "volume": 1.0
+      },
+      "charge": {
+        "file": "rail_charge.wav",
+        "volume": 0.55
+      },
+      "pump": {
+        "file": "pump.wav",
+        "volume": 0.65
+      },
+      "intro_pl_charge": {
+        "file": "intro_pl_charge.wav",
+        "volume": 0.72
+      },
+      "intro_pl_fire": {
+        "file": "intro_pl_fire.wav",
+        "volume": 0.9
+      },
+      "intro_core": {
+        "file": "intro_core.wav",
+        "volume": 0.78
+      },
+      "shutdown_burst": {
+        "file": "shutdown_burst.wav",
+        "volume": 1.0
+      }
+    }
+  }
+}
