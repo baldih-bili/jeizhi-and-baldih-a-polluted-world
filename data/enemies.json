@@ -1,0 +1,252 @@
+{
+  "_comment": "变异生物敌人配置。type: animal/plant/humanoid/boss。每类有血量/速度/伤害/感知范围/攻击范围/冷却/掉落。special=true 的是新增的「特殊怪物」（目前由机关失误召唤，掉落只给废料）。",
+  "enemies": [
+    {
+      "id": "mutant_rat",
+      "name": "变异巨鼠",
+      "type": "animal",
+      "color": [
+        180,
+        120,
+        90
+      ],
+      "health": 40,
+      "speed": 130.0,
+      "chase_speed": 190.0,
+      "damage": 8,
+      "radius": 15,
+      "detect_range": 320,
+      "attack_range": 30,
+      "attack_cooldown": 1.0,
+      "patrol_radius": 180,
+      "xp": 5,
+      "drops": [
+        {
+          "item": "ammo",
+          "chance": 0.6,
+          "amount": 6
+        },
+        {
+          "item": "radaway",
+          "chance": 0.12,
+          "amount": 1
+        }
+      ],
+      "sprite": "mutant_rat"
+    },
+    {
+      "id": "spore_lurker",
+      "name": "孢子潜伏者",
+      "type": "plant",
+      "color": [
+        120,
+        200,
+        110
+      ],
+      "health": 70,
+      "speed": 0.0,
+      "chase_speed": 0.0,
+      "damage": 12,
+      "radius": 18,
+      "detect_range": 260,
+      "attack_range": 220,
+      "attack_cooldown": 1.6,
+      "ranged": true,
+      "projectile_speed": 260.0,
+      "patrol_radius": 0,
+      "xp": 8,
+      "drops": [
+        {
+          "item": "ammo",
+          "chance": 0.5,
+          "amount": 4
+        },
+        {
+          "item": "radaway",
+          "chance": 0.2,
+          "amount": 1
+        }
+      ],
+      "sprite": "spore"
+    },
+    {
+      "id": "ghoul_stalker",
+      "name": "腐化潜行者",
+      "type": "humanoid",
+      "color": [
+        200,
+        90,
+        120
+      ],
+      "health": 85,
+      "speed": 110.0,
+      "chase_speed": 210.0,
+      "damage": 15,
+      "radius": 16,
+      "detect_range": 420,
+      "attack_range": 34,
+      "attack_cooldown": 0.9,
+      "patrol_radius": 240,
+      "xp": 12,
+      "drops": [
+        {
+          "item": "ammo",
+          "chance": 0.7,
+          "amount": 8
+        },
+        {
+          "item": "radaway",
+          "chance": 0.15,
+          "amount": 1
+        },
+        {
+          "item": "scrap",
+          "chance": 0.4,
+          "amount": 1
+        },
+        {
+          "item": "mod_vert_grip",
+          "chance": 0.12,
+          "amount": 1
+        },
+        {
+          "item": "mod_quick_mag",
+          "chance": 0.1,
+          "amount": 1
+        },
+        {
+          "item": "mod_red_dot",
+          "chance": 0.08,
+          "amount": 1
+        }
+      ],
+      "sprite": "ghoul"
+    },
+    {
+      "_comment": "特殊怪物 1/4：锈蚀猎犬。快而脆，成群扑咬；外露金属肋骨与金属脚爪。掉落只给废料。",
+      "id": "rust_hound",
+      "name": "锈蚀猎犬",
+      "type": "animal",
+      "special": true,
+      "color": [
+        156,
+        92,
+        54
+      ],
+      "health": 55,
+      "speed": 152.0,
+      "chase_speed": 238.0,
+      "damage": 9,
+      "radius": 16,
+      "detect_range": 360,
+      "attack_range": 30,
+      "attack_cooldown": 0.85,
+      "patrol_radius": 150,
+      "xp": 7,
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 2
+        }
+      ],
+      "sprite": "rust_hound",
+      "sprite_scale": 1.0
+    },
+    {
+      "_comment": "特殊怪物 2/4：淤渣巨兽。慢、厚、一拳很疼；腹内淤渣囊被打破时会溅绿。掉落只给废料。",
+      "id": "sludge_behemoth",
+      "name": "淤渣巨兽",
+      "type": "humanoid",
+      "special": true,
+      "color": [
+        92,
+        100,
+        60
+      ],
+      "health": 170,
+      "speed": 74.0,
+      "chase_speed": 116.0,
+      "damage": 24,
+      "radius": 22,
+      "detect_range": 300,
+      "attack_range": 38,
+      "attack_cooldown": 1.45,
+      "patrol_radius": 90,
+      "xp": 16,
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 6
+        }
+      ],
+      "sprite": "sludge_behemoth",
+      "sprite_scale": 1.5
+    },
+    {
+      "_comment": "特殊怪物 3/4：熔渣哨塔。不移动的固定炮塔，朝玩家吐熔渣；绕到侧面才安全。掉落只给废料。",
+      "id": "slag_sentry",
+      "name": "熔渣哨塔",
+      "type": "plant",
+      "special": true,
+      "color": [
+        118,
+        112,
+        102
+      ],
+      "health": 90,
+      "speed": 0.0,
+      "chase_speed": 0.0,
+      "damage": 14,
+      "radius": 18,
+      "detect_range": 420,
+      "attack_range": 300,
+      "attack_cooldown": 1.9,
+      "ranged": true,
+      "projectile_speed": 300.0,
+      "patrol_radius": 0,
+      "xp": 10,
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 4
+        }
+      ],
+      "sprite": "slag_sentry",
+      "sprite_scale": 1.0
+    },
+    {
+      "_comment": "特殊怪物 4/4：电弧幽体。飘过来贴身放电，攻击间隔极短；罩袍里的能量核是唯一弱点观感。掉落只给废料。",
+      "id": "arc_wraith",
+      "name": "电弧幽体",
+      "type": "humanoid",
+      "special": true,
+      "color": [
+        76,
+        66,
+        108
+      ],
+      "health": 60,
+      "speed": 118.0,
+      "chase_speed": 205.0,
+      "damage": 12,
+      "radius": 15,
+      "detect_range": 380,
+      "attack_range": 32,
+      "attack_cooldown": 0.55,
+      "patrol_radius": 170,
+      "xp": 9,
+      "drops": [
+        {
+          "item": "scrap",
+          "chance": 1.0,
+          "amount": 3
+        }
+      ],
+      "sprite": "arc_wraith",
+      "sprite_scale": 1.0
+    }
+  ]
+}
