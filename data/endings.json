@@ -1,0 +1,24 @@
+{
+  "_comment": "6 个结局。触发条件基于 flags 与关堆流程的完成方式。全部虚构科幻设定。",
+  "endings": [
+    { "id": "perfect", "name": "完美关闭", "color": [120, 230, 150],
+      "text": "你按下了最后的确认键。控制棒缓缓落下，堆芯温度平稳下降。\nRBMK-4号机组 在第十三次警报后归于寂静。\n你走出控制室，晨光第一次照进这座钢铁棺椁。",
+      "requires": { "completed_full_shutdown": true, "death_count": 0 } },
+    { "id": "emergency", "name": "紧急关闭", "color": [255, 200, 90],
+      "text": "你跳过了两条安全确认，强行插入控制棒。\n反应堆在巨响中停摆，某些系统永久报废。\n你活着，但代价刻在了整座电站的骨架上。",
+      "requires": { "completed_full_shutdown": true } },
+    { "id": "sacrifice", "name": "牺牲", "color": [230, 120, 120],
+      "text": "你切断了最后一根冷却管，把自己留在了堆芯旁维持手动泄压。\n反应堆关上了，你却没能走出去。\n艾拉在日志的最后一行写下：渡鸦做到了。",
+      "requires": { "flag": "knows_sacrifice", "chose_sacrifice": true } },
+    { "id": "meltdown", "name": "熔毁", "color": [255, 90, 60],
+      "text": "序列被打断。堆芯越过临界点。\n警报不再是警报，而是哀鸣。\nRBMK-4号机组，连同它的秘密，一起化为灰烬。",
+      "requires": { "meltdown": true } },
+    { "id": "escape", "name": "逃离", "color": [180, 180, 200],
+      "text": "你转身离开。管道、水渠、生活区——你走过的一切在身后熄灯。\n你活下来了。而反应堆仍在滴答作响。",
+      "requires": { "fled": true } },
+    { "id": "rebirth", "name": "重生（真结局）", "color": [150, 230, 255],
+      "text": "你想起主教的话——第三种路。\n你没有关闭反应堆，而是重写了它的运行核心：低功率、自我净化、缓慢愈合这片土地。\nRBMK-4号机组 第一次不再是一座坟墓，而是一颗种子。",
+      "requires": { "flag": "knows_true_ending", "flag": "knows_sabotage",
+                   "completed_full_shutdown": true, "rebirth_choice": true } }
+  ]
+}
