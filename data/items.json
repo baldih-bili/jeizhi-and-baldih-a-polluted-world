@@ -1,0 +1,30 @@
+{
+  "_comment": "物品定义。category: weapon/mod/consumable/keycard/story/material。stack 为最大堆叠数。",
+  "items": [
+    { "id": "ammo",     "name": "能量弹匣",   "category": "material",   "color": [255, 210, 90],  "stack": 99, "desc": "补充当前武器备弹 30 发（背包中选中按 Enter 使用；备弹耗尽时按 R 自动装填）。", "effect": { "type": "ammo", "amount": 30 } },
+    { "id": "radaway",  "name": "抗辐射宁",   "category": "consumable", "color": [120, 220, 140], "stack": 10, "desc": "降低污染值 300 点。", "effect": { "type": "reduce_contamination", "amount": 300 } },
+    { "id": "medkit",   "name": "纳米医疗包", "category": "consumable", "color": [230, 90, 90],   "stack": 10, "desc": "恢复生命 50 点。", "effect": { "type": "heal", "amount": 50 } },
+    { "id": "scrap",    "name": "废料",       "category": "material",   "color": [150, 150, 160], "stack": 99, "desc": "改装用的基础材料。" },
+    { "id": "keycard_a", "name": "A 级权限卡", "category": "keycard",   "color": [90, 180, 255],  "stack": 1,  "desc": "开启 A 级门禁。" },
+    { "id": "mod_core",    "name": "裂变核心",     "category": "mod", "color": [255, 160, 60],  "stack": 5, "desc": "改装件 · 能量核心槽：伤害 +6 / 弹速 +150。", "mod": "mod_core" },
+    { "id": "mod_barrel",  "name": "加长枪管",     "category": "mod", "color": [180, 205, 225], "stack": 5, "desc": "改装件 · 枪管槽：伤害 +6 / 射程 +320 / 弹速 +180 / 散布 -0.5°。", "mod": "mod_barrel" },
+    { "id": "mod_sight",   "name": "精密瞄具",     "category": "mod", "color": [140, 230, 180], "stack": 5, "desc": "改装件 · 瞄具槽：散布 -0.8°。",               "mod": "mod_sight" },
+    { "id": "mod_grip",    "name": "稳定握把",     "category": "mod", "color": [210, 180, 140], "stack": 5, "desc": "改装件 · 握把槽：后坐力 -1.0 / 射速提升。",     "mod": "mod_grip" },
+    { "id": "mod_compensator", "name": "补偿器",   "category": "mod", "color": [190, 200, 210], "stack": 5, "desc": "改装件 · 枪管槽：后坐力 -1.8 / 散布 -0.4°。", "mod": "mod_compensator" },
+    { "id": "mod_silencer", "name": "消音器",      "category": "mod", "color": [120, 150, 165], "stack": 5, "desc": "改装件 · 枪管槽：噪音半径 -300（敌人更难察觉），代价 伤害 -2。", "mod": "mod_silencer" },
+    { "id": "mod_scatter_barrel", "name": "散射枪管", "category": "mod", "color": [225, 170, 120], "stack": 5, "desc": "改装件 · 枪管槽：弹丸 +2 / 散布 +2.6° / 射程 -220。", "mod": "mod_scatter_barrel" },
+    { "id": "mod_red_dot", "name": "红点瞄准镜",   "category": "mod", "color": [235, 120, 110], "stack": 5, "desc": "改装件 · 瞄具槽：散布 -1.2°。",               "mod": "mod_red_dot" },
+    { "id": "mod_thermal", "name": "热成像仪",     "category": "mod", "color": [255, 150, 70],  "stack": 5, "desc": "改装件 · 瞄具槽：高亮辐射区内的敌人 / 散布 -0.3°。", "mod": "mod_thermal" },
+    { "id": "mod_rad_scope", "name": "辐射透视仪", "category": "mod", "color": [120, 235, 190], "stack": 5, "desc": "改装件 · 瞄具槽：透视 480px 内的高辐射源。",   "mod": "mod_rad_scope" },
+    { "id": "mod_hi_cap",  "name": "高容量电池",   "category": "mod", "color": [120, 200, 255], "stack": 5, "desc": "改装件 · 核心槽：弹匣 +8 / 换弹 +0.2s。",     "mod": "mod_hi_cap" },
+    { "id": "mod_overload", "name": "过载核心",    "category": "mod", "color": [255, 110, 70],  "stack": 5, "desc": "改装件 · 核心槽：射速大增 / 过热更快 / 散布 +0.9°。", "mod": "mod_overload" },
+    { "id": "mod_stable_core", "name": "稳定核心", "category": "mod", "color": [150, 215, 235], "stack": 5, "desc": "改装件 · 核心槽：散布 -1.0° / 射速略降。",     "mod": "mod_stable_core" },
+    { "id": "mod_quick_mag", "name": "快速弹匣",   "category": "mod", "color": [235, 225, 140], "stack": 5, "desc": "改装件 · 握把槽：换弹 -0.6s。",               "mod": "mod_quick_mag" },
+    { "id": "mod_ext_mag", "name": "扩容弹匣",     "category": "mod", "color": [200, 190, 150], "stack": 5, "desc": "改装件 · 握把槽：备弹 +160 / 弹匣 +2。",      "mod": "mod_ext_mag" },
+    { "id": "mod_vert_grip", "name": "垂直握把",   "category": "mod", "color": [175, 160, 140], "stack": 5, "desc": "改装件 · 握把槽：后坐力 -1.0 / 散布 +0.25°。", "mod": "mod_vert_grip" },
+    { "id": "mod_lifesteal", "name": "吸血模块",   "category": "mod", "color": [235, 80, 110],  "stack": 5, "desc": "改装件 · 特殊槽：每次击杀恢复 4 点生命。",     "mod": "mod_lifesteal" },
+    { "id": "mod_purifier", "name": "净化模块",    "category": "mod", "color": [110, 235, 175], "stack": 5, "desc": "改装件 · 特殊槽：每次击杀降低 20 点污染。",    "mod": "mod_purifier" },
+    { "id": "mod_rad_converter", "name": "辐射转化器", "category": "mod", "color": [165, 120, 255], "stack": 5, "desc": "改装件 · 特殊槽：吸收的辐射转为伤害（上限 +60%）。", "mod": "mod_rad_converter" },
+    { "id": "mod_special", "name": "裂变涂层",     "category": "mod", "color": [240, 90, 140],  "stack": 5, "desc": "改装件 · 特殊槽：伤害 +10。",                   "mod": "mod_special" }
+  ]
+}
