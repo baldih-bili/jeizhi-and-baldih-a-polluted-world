@@ -1,0 +1,96 @@
+《被污染的世界》开源许可协议
+The Polluted World License (Attribution-Required) · v1.0
+
+版权所有 (C) 2026 树上的节枝jiezhi
+原作者：树上的节枝jiezhi
+原项目：被污染的世界（a-polluted-world）
+项目链接：https://gitee.com/jiezhi-bililbli/a-polluted-world
+
+------------------------------------------------------------------
+【一句话说明】
+你可以免费游玩、复制、修改、二次创作、分发本作品；
+唯一硬性条件是：任何二次创作与再分发，必须显著标明原作者名与上面的项目链接。
+商业售卖需另外取得作者授权。
+------------------------------------------------------------------
+
+一、定义
+1. “本作品”指本仓库中的全部源代码、配置文件、关卡数据、美术与音频素材（除第三条
+   明确排除的第三方素材外），以及由上述内容编译、打包得到的可执行程序。
+2. “原作者”指 树上的节枝jiezhi。
+3. “二次创作（衍生作品）”指对本作品进行修改、增删、移植、重构、换皮、二次打包，
+   或将其部分内容用于其他项目后形成的作品。
+
+二、授予你的权利
+在遵守本协议（尤其是第四条署名义务）的前提下，作者免费授予你全球范围、非独占、
+可撤销的许可，允许你：
+1. 运行、游玩本作品；
+2. 复制、转载、分发本作品的原始副本（完整且未修改）；
+3. 修改本作品，并发布你的修改版或衍生作品；
+4. 以非商业目的公开传播衍生作品，包括但不限于：录制视频、直播、图文讲解、
+   教学使用、同人创作、参加非营利性比赛。
+
+三、不包含的第三方素材（重要）
+本作品曾使用少量第三方版权音频（例如熔毁阶段的背景音乐、开场演出的音效素材）。
+这些素材的版权不属于原作者，不在本协议授权范围内，仓库中亦未包含。
+你若需要相同效果，请自行替换为你有权使用的素材，并自行承担相应版权责任。
+
+四、署名义务（本协议的核心条款，不得豁免）
+任何复制、分发、修改、演绎、再发布行为，均须同时满足以下全部要求：
+1. 保留原作者名：在显著位置清晰展示“树上的节枝jiezhi”；
+2. 保留项目链接：同时展示 https://gitee.com/jiezhi-bililbli/a-polluted-world ；
+3. 标注来源：衍生作品须注明“基于《被污染的世界》（作者：树上的节枝jiezhi）修改”
+   或语义等同的表述；
+4. 不得删除、遮挡、篡改本协议文件及源代码、资源文件中原有的版权声明与作者署名；
+5. 若以二进制、安装包、压缩包、网页或商店页等形式分发（即使用者看不到源码的场景），
+   上述署名必须出现在使用者可见的至少一处：启动画面、关于/致谢页面、随包说明文档、
+   下载页描述，或项目主页；
+6. 不得以任何方式暗示本衍生作品由原作者官方发布、认可或背书。
+
+五、商业使用
+以营利为目的的使用（包括但不限于：售卖本作品或其衍生作品、付费下载、内购、
+广告变现、捆绑销售、商业外包交付）须事先取得原作者的书面许可。
+申请方式：通过项目链接所在的 Gitee 仓库提交 Issue，或联系仓库主页公开的联系方式。
+
+六、名称与标识
+本协议不授予你使用“被污染的世界”、原作者昵称、项目 Logo 作为商标、商号、
+应用名称或域名组成部分的权利，但第四条要求的来源说明除外。
+
+七、协议的自动终止
+1. 你一旦违反本协议任一条款（尤其是第四条署名义务），本协议授予你的全部权利
+   立即自动终止，无需作者另行通知。
+2. 终止后，你须立即停止分发并下架相关衍生作品；已分发的副本应尽可能补充署名，
+   无法补充的须停止提供下载。
+3. 作者有权对违反署名义务的衍生作品提出公开纠正要求。
+
+八、免责声明
+本作品按“现状”提供，不附带任何明示或默示的担保，包括但不限于适销性、
+特定用途适用性与不侵权担保。因使用或无法使用本作品而产生的任何直接或间接损失，
+作者不承担责任。本作品为虚构游戏，其中的人物、机构、事件与数值均为虚构，
+与现实无关。
+
+九、其他
+1. 本协议不授予你任何未明示授予的权利，作者保留全部未授予的权利。
+2. 本协议条款若被有管辖权的机关认定部分无效，其余条款仍然有效。
+3. 本协议以中文版本为准；下方英文仅为便于理解的非正式摘要。
+
+------------------------------------------------------------------
+English Summary (non-binding; the Chinese text prevails)
+
+Copyright (C) 2026 树上的节枝jiezhi (jiezhi-bililbli).
+Original project: "The Polluted World" — https://gitee.com/jiezhi-bililbli/a-polluted-world
+
+You are free to play, copy, modify, remix and redistribute this work, provided that
+EVERY derivative work and redistribution prominently credits the original author
+"树上的节枝jiezhi" AND links to the original repository URL above. The credit must be
+visible to end users (splash screen, credits/about screen, bundled docs or download
+page) when only binaries are distributed.
+
+Commercial use (selling the work or derivatives, paid distribution, in-app purchases,
+ad revenue, bundling for profit) requires prior written permission from the author.
+
+Third-party audio used in some builds is NOT covered by this license and is not
+included in this repository.
+
+This license terminates automatically upon any breach, in particular any failure to
+provide the required attribution. The work is provided "AS IS", without warranty of
+any kind.
