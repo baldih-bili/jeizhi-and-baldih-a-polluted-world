@@ -1,0 +1,27 @@
+HBM's Nuclear Tech Mod — RBMK 素材来源与许可说明
+==================================================
+
+本目录中的 PNG 贴图来自 HBM's Nuclear Tech Mod（NTM）：
+
+  上游项目：HbmMods/Hbm-s-Nuclear-Tech-GIT
+  项目地址：https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT
+  原作者：  HBM (Bobcat / HbmMods 贡献者)
+  许可：    GNU Lesser General Public License v3 (LGPL-3.0)
+            完整许可见本游戏根目录的 HBM_LICENSE.txt 与 HBM_LICENSE.LESSER.txt
+
+具体文件来源：
+  gui_rbmk_console.png / gui_rbmk_control.png / gui_rbmk_element.png
+    <- src/main/resources/assets/hbm/textures/gui/reactors/
+  rbmk_*.png
+    <- src/main/resources/assets/hbm/textures/blocks/rbmk/
+
+用途：本衍生作品将其用于 RBMK 反应堆控制台界面（15x15 监控网格 + AZ-5 急停），
+以替换原《被污染的世界》中的 DFC（暗核聚变堆）视觉元素。
+
+修改说明：2026-12-13 由本衍生作品引入；代码为 Python/pygame 重写
+（src/render/rbmk_console.py），参照上游 GUIRBMKConsole.java 的布局坐标。
+本衍生作品非 HBM NTM 官方发布、认可或背书。
+
+注：上游 Wiki（nucleartech.wiki）注明部分 mod assets 使用 fair use；
+若你对再分发有疑问，请以上游仓库的 LICENSE / LICENSE.LESSER 为准，
+或直接联系上游作者。
