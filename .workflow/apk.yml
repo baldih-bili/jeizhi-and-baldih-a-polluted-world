@@ -1,0 +1,38 @@
+version: '1.0'
+name: build-android-apk
+displayName: 构建安卓APK
+triggers:
+  trigger: manual
+  push:
+    tags:
+      prefix:
+        - v
+stages:
+  - name: build-apk
+    displayName: Buildozer 构建
+    strategy: naturally
+    trigger: auto
+    executor: []
+    steps:
+      # Gitee Go 的 Go 步骤自带 bash/常用编译工具；Go 版本与本项目无关，
+      # 这里只借它的执行环境跑 build_apk.sh。若你的流水线支持 shell 步骤，
+      # 可把 step 换成 build@shell 并保留同样的 commands。
+      - step: build@golang
+        name: build_apk
+        displayName: 构建 APK
+        golangVersion: '1.20'
+        commands:
+          - python3 --version || true
+          - bash tools/build_apk.sh
+        artifacts:
+          - name: BUILD_ARTIFACT
+            path:
+              - ./dist
+        caches:
+          - /root/.buildozer
+          - .apk-venv
+        notify: []
+        strategy:
+          retry: '0'
+strategy:
+  blocking: true
