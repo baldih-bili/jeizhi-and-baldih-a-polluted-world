@@ -68,6 +68,7 @@ class Config:
             "critical_cinematic.json",
             "shutdown_cinematic.json",
             "tutorial.json",
+            "player_tips.json",
             "net.json",
             "update.json",
             "video.json",
