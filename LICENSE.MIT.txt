@@ -7,6 +7,8 @@ Copyright (c) 2026 WorkBuddy 衍生作品贡献者
 
   src/ui/thought_bubble.py        （《余影》式角色头顶引导气泡）
   src/render/png_read.py          （纯 Python PNG 解码器）
+  src/ui/player_tip.py            （余影式角色头顶提示系统，图标程序化生成）
+  src/ui/fine_hero.py             （程序化建模的精细主角，纯代码绘制无贴图）
   tools/make_missing_audio.py     （程序化音频合成）
   tools/derbmk.py                 （DFC→RBMK 术语替换工具）
 
