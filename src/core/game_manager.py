@@ -64,6 +64,7 @@ from src.core.debuglog import DebugLog
 from src.ui.debug_panel import DebugPanel
 from src.ui.hud import UIManager
 from src.ui.thought_bubble import ThoughtBubble
+from src.ui.player_tip import PlayerTipSystem
 from src.ui.lan_hud import LanHUD
 from src.ui.chat_overlay import ChatOverlay
 from src.ui.debug_console import DebugConsole, OK, ERR, WARN
@@ -154,7 +155,8 @@ class GameManager:
         self.quests = QuestSystem(self.config)
         self.shop = ShopSystem(self.config)
         self.tutorial = TutorialSystem(self.config)
-        self.thought_bubble = ThoughtBubble()   # 《余影》式角色头顶引导气泡
+        self.thought_bubble = ThoughtBubble()   # 旧气泡（保留兼容，不再作为主引导）
+        self.player_tip = PlayerTipSystem(self.config)  # 《余影》式角色头顶提示系统
         self.tutorial_mode = False      # 训练模拟舱：无敌 + 污染不累积
         self.save_system = SaveSystem(self.config)
         self.lan = LanSession(self.config, self)   # 局域网联机会话（发现/房主/客户端）
@@ -395,6 +397,11 @@ class GameManager:
         self._sync_audio_mood()
         # 任务信号：抵达区域（M11）
         self.quests.on_region(region_id, self._on_quest_progress)
+        # 头顶提示：切换场景组 + 触发 region 类提示（余影 UIPlayerTip 按场景分组）
+        self.player_tip.set_group(region_id)
+        for _t in (self.player_tip.groups.get(region_id) or []):
+            if (_t.get("trigger") or {}).get("type") == "region":
+                self.player_tip.show(str(_t.get("id", "")))
         # 自动存档（进入区域）
         self._auto_save(f"进入 · {rm.current.get('name', region_id)}", quiet=True)
         return True
@@ -917,6 +924,14 @@ class GameManager:
 
     def skip_tutorial(self):
         self.tutorial.skip(self)
+
+    @staticmethod
+    def _tip_key_for_step(step_id):
+        """教学步骤 → 头顶提示的按键小框文字（对应余影 ButtonPrompt）。"""
+        return {
+            "move": "WASD", "shoot": "左键", "reload": "R", "pickup": "E",
+            "rad": "Q", "kill": "左键", "boss": "左键", "exit": "E",
+        }.get(str(step_id), "")
 
     def finish_tutorial(self):
         """教学结束 → 清空背包、重置人物状态，正式进入管道入口。"""
@@ -1964,6 +1979,12 @@ class GameManager:
         # 新手教学：动作目标检测（移动距离 / 辐射暴露）
         if self.tutorial.active:
             self.tutorial.update(dt, self)
+
+        # 头顶提示：打字机/闪烁/定时隐藏推进（余影 UITips.HideDelay）
+        self.player_tip.update(dt)
+        # 教学切换步骤时清掉旧的头顶提示，避免堆叠残留
+        if self.tutorial_mode and not self.tutorial.active and self.player_tip.active:
+            self.player_tip.hide_all()
 
         # 玩家与摄像机（摄像机永远跟本地玩家；重武器会拖慢移动）
         w_now = self.weapon.current_weapon()
@@ -3623,14 +3644,19 @@ class GameManager:
                 rp.draw(view, ox, oy)
         self.player.draw(view, ox, oy, self.weapon.current_weapon())
 
-        # 《余影》式引导：提示气泡出现在角色头顶（画在视口上，跟着角色与镜头走）
+        # 《余影》式引导：角色头顶提示（TipSpawnpoint 挂在角色身上，随镜头走）
         if self.tutorial.active and getattr(self, "tutorial_mode", False):
             st = self.tutorial.step
             if st and st.get("mode") == "act" and st.get("hint"):
-                self.thought_bubble.draw(view, (ox, oy), self.player, st["hint"],
-                                         self.tutorial.goal_progress())
-        else:
-            self.thought_bubble.reset()
+                # 教学步骤 id → player_tips.json 的 tip id（如 move → tut_move）
+                sid = str(st.get("id", ""))
+                tip_id = sid if self.player_tip.has(sid) else ("tut_" + sid)
+                if not self.player_tip.has(tip_id) or self.player_tip._active_text(tip_id) != st["hint"]:
+                    self.player_tip.show_text(tip_id, st["hint"],
+                                              key=self._tip_key_for_step(sid),
+                                              flicker=sid in ("pickup", "kill", "boss", "exit"),
+                                              hide_delay=0)
+        self.player_tip.draw(view, (ox, oy), self.player)
 
         # 视口 → 窗口（最近邻放大，像素风不会被糊掉）
         if cam.zoom > 1.001:
