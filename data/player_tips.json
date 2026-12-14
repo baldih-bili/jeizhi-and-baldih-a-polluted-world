@@ -1,0 +1,83 @@
+{
+  "_comment": "角色头顶提示系统（对齐《余影》TipSpawnpoint/TipTrigger/UIPlayerTip）。head_offset=提示浮在角色头顶的像素高度；groups 按区域/场景分组，每组内 id 唯一。trigger.type: always(由代码 show 驱动) | region(进入区域自动显示) | flag(剧情标志)。style: key=按键小框文字, flicker=闪烁强调, arrow=下指箭头, typing_speed=字/秒, move=浮动引导。图标全部程序化生成，无第三方素材。",
+  "head_offset": 46,
+  "groups": {
+    "training_sim": [
+      {
+        "id": "tut_move",
+        "text": "（低声）先动一动……WASD，让我看看这具身体还听不听话。",
+        "key": "WASD",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": false, "typing_speed": 30 }
+      },
+      {
+        "id": "tut_shoot",
+        "text": "枪还在。鼠标瞄准，左键——对准那边空罐子试试。",
+        "key": "左键",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": false, "typing_speed": 30 }
+      },
+      {
+        "id": "tut_reload",
+        "text": "弹匣空了就该换。按 R。别慌，模拟里不会真的死。",
+        "key": "R",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": false, "typing_speed": 30 }
+      },
+      {
+        "id": "tut_pickup",
+        "text": "地上有光……过去按 E，把能用的都捡上。",
+        "key": "E",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": true, "flicker_speed": 3.0, "min_alpha": 0.5, "typing_speed": 28 }
+      },
+      {
+        "id": "tut_rad",
+        "text": "右上角那片绿……盖格会叫。走近点，听听它有多急。",
+        "key": "Q",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": false, "typing_speed": 26 }
+      },
+      {
+        "id": "tut_kill",
+        "text": "有东西窜过去了。别怕，是模拟的——击倒它。",
+        "key": "左键",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": true, "flicker_speed": 4.0, "min_alpha": 0.45, "typing_speed": 28 }
+      },
+      {
+        "id": "tut_boss",
+        "text": "下面那个大家伙……给它一下，让我知道自己还行。",
+        "key": "左键",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": true, "flicker_speed": 3.5, "min_alpha": 0.5, "typing_speed": 26 }
+      },
+      {
+        "id": "tut_exit",
+        "text": "门在那边。准备好了就按 E——外面才是真的。",
+        "key": "E",
+        "hide_delay": 0,
+        "style": { "arrow": true, "flicker": true, "flicker_speed": 2.5, "min_alpha": 0.55, "typing_speed": 26, "move": true }
+      }
+    ],
+    "pipe_entrance": [
+      {
+        "id": "pipe_intro",
+        "text": "管道入口……三年没人维护，水声不对劲。",
+        "hide_delay": 6.0,
+        "trigger": { "type": "region", "region": "pipe_entrance" },
+        "style": { "arrow": true, "flicker": false, "typing_speed": 26 }
+      }
+    ],
+    "reactor_core": [
+      {
+        "id": "reactor_hint",
+        "text": "控制室到了。K 调出堆芯状态，先把温度压住。",
+        "key": "K",
+        "hide_delay": 8.0,
+        "trigger": { "type": "region", "region": "reactor_core" },
+        "style": { "arrow": true, "flicker": true, "flicker_speed": 3.0, "min_alpha": 0.6, "typing_speed": 24 }
+      }
+    ]
+  }
+}
