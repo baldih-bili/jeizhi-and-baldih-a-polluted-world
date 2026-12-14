@@ -114,6 +114,8 @@ class PlayerController:
 
         # 身体视图 + 动画：受伤 > 行走 > 待机
         self._view, self._flip = self._pick_view()
+        # 精细角色动画帧（走路 8fps，待机慢速）
+        self._fine_frame = getattr(self, "_fine_frame", 0) + dt * (8.0 if self.moving else 2.0)
         if self.animator is not None:
             if self.hurt_timer > 0:
                 anim = "hurt"
@@ -238,6 +240,28 @@ class PlayerController:
 
     # ------------------------------------------------------ 绘制
     def _body_surface(self):
+        # 代码建模的精细主角（替代原 32x32 圆球精灵）；保留朝向/动画状态机不变
+        if getattr(self, "use_fine_hero", True):
+            try:
+                from src.ui.fine_hero import hero_surface, RENDER_SCALE
+                view = getattr(self, "_view", "front") or "front"
+                if self.hurt_timer > 0:
+                    anim = "hurt"
+                elif self.moving:
+                    anim = "walk"
+                else:
+                    anim = "idle"
+                frame = int(getattr(self, "_fine_frame", 0)) % 4
+                surf = hero_surface(view, anim, frame)
+                # 与贴图同尺度体系：assets.size=32 时 1.0，64 时 2.0
+                scale = (self._sprite_scale() if hasattr(self, "_sprite_scale") else 1.0) * RENDER_SCALE
+                if abs(scale - 1.0) > 1e-3:
+                    surf = pygame.transform.smoothscale(
+                        surf, (max(1, int(surf.get_width() * scale)),
+                               max(1, int(surf.get_height() * scale))))
+                return surf
+            except Exception:
+                pass  # 精细角色不可用时回退原精灵
         if self.animator is None:
             return None
         s = self.animator.surface(None)          # hero 不整体旋转
