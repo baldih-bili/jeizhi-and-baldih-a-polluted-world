@@ -1,140 +1,139 @@
 {
-  "_comment": "机关解谜配置。type: valve(阀门)/circuit(电路)/keypad(密码)。difficulty 递增：1 简单 → 4 极难。错误操作提高辐射/刷新敌人/触发警报。on_error.spawn_enemy 可写成 id 列表（每次随机挑），spawn_count 指定只数（缺省 1）；alarm_spawn 是警报增援只数，设 0 就只响警报不额外刷怪。hint 为卡关提示：delay 秒未解开给第 1 条，之后每 interval 秒升级一条。全部为虚构科幻设定。",
-  "hint": {
-    "delay": 180.0,
-    "interval": 90.0
+ "_comment": "机关解谜配置。type: valve(阀门)/circuit(电路)/keypad(密码)。difficulty 递增：1 简单 → 4 极难。错误操作提高辐射/刷新敌人/触发警报。on_error.spawn_enemy 可写成 id 列表（每次随机挑），spawn_count 指定只数（缺省 1）；alarm_spawn 是警报增援只数，设 0 就只响警报不额外刷怪。hint 为卡关提示：delay 秒未解开给第 1 条，之后每 interval 秒升级一条。全部为虚构科幻设定。",
+ "hint": {
+  "delay": 180.0,
+  "interval": 90.0
+ },
+ "puzzles": [
+  {
+   "id": "valve_pipe_01",
+   "name": "冷却管道阀门",
+   "type": "valve",
+   "difficulty": 1,
+   "x": 600,
+   "y": 800,
+   "desc": "旋转三通阀门，恢复反应堆冷却通道，使冷却液重新流入堆芯腔室。",
+   "solution": {
+    "target_angle": 90,
+    "tolerance": 12
+   },
+   "requires": null,
+   "on_solve": {
+    "open_region": "abandoned_quarters",
+    "restore_coolant": true
+   },
+   "on_error": {
+    "contamination": 40,
+    "spawn_enemy": [
+     "rust_hound",
+     "arc_wraith",
+     "sludge_behemoth",
+     "slag_sentry"
+    ],
+    "spawn_count": 10,
+    "alarm": true,
+    "alarm_spawn": 0,
+    "alarm_duration": 6.0
+   },
+   "hints": [
+    "用 ←/→ 旋转阀门，把指针转到黄色的目标标记上，误差 {tolerance}° 内再按 Enter 确认。",
+    "目标角度是 {target_angle}°。指针偏得远就多按几次 ←/→，直到角度读数接近目标。"
+   ]
   },
-  "puzzles": [
-    {
-      "id": "valve_pipe_01",
-      "name": "冷却管道阀门",
-      "type": "valve",
-      "difficulty": 1,
-      "x": 600,
-      "y": 800,
-      "desc": "旋转三通阀门，恢复反应堆冷却通道，使冷却液重新流入堆芯腔室。",
-      "solution": {
-        "target_angle": 90,
-        "tolerance": 12
-      },
-      "requires": null,
-      "on_solve": {
-        "open_region": "abandoned_quarters",
-        "restore_coolant": true
-      },
-      "on_error": {
-        "contamination": 40,
-        "spawn_enemy": [
-          "rust_hound",
-          "arc_wraith",
-          "sludge_behemoth",
-          "slag_sentry"
-        ],
-        "spawn_count": 10,
-        "alarm": true,
-        "alarm_spawn": 0,
-        "alarm_duration": 6.0
-      },
-      "hints": [
-        "用 ←/→ 旋转阀门，把指针转到黄色的目标标记上，误差 {tolerance}° 内再按 Enter 确认。",
-        "目标角度是 {target_angle}°。指针偏得远就多按几次 ←/→，直到角度读数接近目标。"
-      ]
-    },
-    {
-      "id": "circuit_power_01",
-      "name": "变电站供电回路",
-      "type": "circuit",
-      "difficulty": 2,
-      "x": 1250,
-      "y": 900,
-      "desc": "接通四条供电线路，恢复变电站电力。",
-      "solution": {
-        "switches": [
-          1,
-          0,
-          1,
-          1
-        ]
-      },
-      "requires": null,
-      "on_solve": {
-        "open_region": "greenhouse_dome"
-      },
-      "on_error": {
-        "contamination": 60,
-        "spawn_enemy": "ghoul_stalker",
-        "alarm": true,
-        "alarm_spawn": 2,
-        "alarm_duration": 8.0
-      },
-      "hints": [
-        "按 1-4 拨动四个开关，让每个开关下方都亮起绿点（表示该位已与目标一致），再按 Enter 送电。",
-        "正确组合是「{switches_text}」。"
-      ]
-    },
-    {
-      "id": "keypad_reactor_01",
-      "name": "主控室门禁密码盘",
-      "type": "keypad",
-      "difficulty": 3,
-      "x": 2400,
-      "y": 1650,
-      "desc": "输入从日志中获得的六位授权码。",
-      "solution": {
-        "code": [
-          4,
-          1,
-          4,
-          7,
-          0,
-          9
-        ]
-      },
-      "requires": "keycard_a",
-      "on_solve": {
-        "open_region": "reactor_ring"
-      },
-      "on_error": {
-        "contamination": 90,
-        "spawn_enemy": "ghoul_stalker",
-        "alarm": true,
-        "alarm_spawn": 3,
-        "alarm_duration": 10.0
-      },
-      "hints": [
-        "这道门禁需要【A 级权限卡】。回到变电站与残存 AI「Echo-7」对话，选『帮我开门』即可领取权限卡。",
-        "授权码可向维修隧道网的维修工「老陈」打听——和他聊天，他会告诉你密码。",
-        "完整解法：① 先在变电站找 Echo-7 领取 A 级权限卡；② 回到密码盘输入 {code_text} 后按 Enter。"
-      ]
-    },
-    {
-      "id": "pressure_balance_01",
-      "name": "双路压力平衡",
-      "type": "pressure",
-      "difficulty": 2,
-      "x": 800,
-      "y": 600,
-      "desc": "两条管路的压力必须同时落进绿色目标区间，且两路差值不能过大，否则安全阀会锁死。",
-      "solution": {
-        "target": 50,
-        "tolerance": 8,
-        "balance": 6
-      },
-      "requires": null,
-      "on_solve": {
-        "open_region": null
-      },
-      "on_error": {
-        "contamination": 50,
-        "spawn_enemy": "mutant_rat",
-        "alarm": true,
-        "alarm_spawn": 2,
-        "alarm_duration": 6.0
-      },
-      "hints": [
-        "↑↓ 选择通道 A / B，←→ 调节该路压力；两路都要落进黄色目标区间，且高度差不能太大。",
-        "目标压力 {target}，容差 ±{tolerance}；两路差值需 ≤{balance}。先把 A 调到目标附近，再对照 A 调 B。"
-      ]
-    }
-  ]
+  {
+   "id": "circuit_power_01",
+   "name": "变电站供电回路",
+   "type": "circuit",
+   "difficulty": 2,
+   "x": 1250,
+   "y": 900,
+   "desc": "接通四条供电线路，恢复变电站电力。",
+   "solution": {
+    "switches": [
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "requires": null,
+   "on_solve": {
+    "open_region": "greenhouse_dome"
+   },
+   "on_error": {
+    "contamination": 60,
+    "spawn_enemy": "ghoul_stalker",
+    "alarm": true,
+    "alarm_spawn": 2,
+    "alarm_duration": 8.0
+   },
+   "hints": [
+    "按 1-4 拨动四个开关，让每个开关下方都亮起绿点（表示该位已与目标一致），再按 Enter 送电。",
+    "正确组合是「{switches_text}」。"
+   ]
+  },
+  {
+   "id": "keypad_reactor_01",
+   "name": "主控室门禁密码盘",
+   "type": "keypad",
+   "difficulty": 3,
+   "x": 2400,
+   "y": 1650,
+   "desc": "输入从老陈那里打听到的六位授权码。",
+   "solution": {
+    "code": [
+     4,
+     1,
+     4,
+     7,
+     0,
+     9
+    ]
+   },
+   "on_solve": {
+    "open_region": "reactor_ring"
+   },
+   "on_error": {
+    "contamination": 90,
+    "spawn_enemy": "ghoul_stalker",
+    "alarm": true,
+    "alarm_spawn": 3,
+    "alarm_duration": 10.0
+   },
+   "hints": [
+    "授权码可向本区域的维修工「老陈」打听——和他聊天选「隧道通向哪里？」，他会告诉你 414709。",
+    "密码就在维修隧道网里，问老陈即可；不必回头找任何权限卡。",
+    "完整解法：和老陈对话拿到密码 → 回到密码盘输入 {code_text} 后按 Enter。"
+   ]
+  },
+  {
+   "id": "pressure_balance_01",
+   "name": "双路压力平衡",
+   "type": "pressure",
+   "difficulty": 2,
+   "x": 800,
+   "y": 600,
+   "desc": "两条管路的压力必须同时落进绿色目标区间，且两路差值不能过大，否则安全阀会锁死。",
+   "solution": {
+    "target": 50,
+    "tolerance": 8,
+    "balance": 6
+   },
+   "requires": null,
+   "on_solve": {
+    "open_region": null
+   },
+   "on_error": {
+    "contamination": 50,
+    "spawn_enemy": "mutant_rat",
+    "alarm": true,
+    "alarm_spawn": 2,
+    "alarm_duration": 6.0
+   },
+   "hints": [
+    "↑↓ 选择通道 A / B，←→ 调节该路压力；两路都要落进黄色目标区间，且高度差不能太大。",
+    "目标压力 {target}，容差 ±{tolerance}；两路差值需 ≤{balance}。先把 A 调到目标附近，再对照 A 调 B。"
+   ]
+  }
+ ]
 }
