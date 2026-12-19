@@ -37,6 +37,7 @@ from src.core.states.video import VideoState
 from src.core.states.critical import CriticalCinematicState
 from src.core.states.shutdown import ShutdownCinematicState
 from src.core.states.tutorial_card import TutorialCardState
+from src.core.states.tutorial_choice import TutorialChoiceState
 from src.core.states.screens import (
     DeadState, DialogState, EndingState, MapState,
 )
@@ -292,6 +293,7 @@ class GameManager:
         m.register(GameState.ENDING, EndingState(self))
         m.register(GameState.PUZZLE, PuzzleState(self))
         m.register(GameState.TUTORIAL, TutorialCardState(self))
+        m.register(GameState.TUTORIAL_CHOICE, TutorialChoiceState(self))
         m.register(GameState.SETTINGS, SettingsState(self))
         m.register(GameState.LAN, LanState(self))
         m.register(GameState.ROOM, RoomState(self))
@@ -930,13 +932,18 @@ class GameManager:
         """教学步骤 → 头顶提示的按键小框文字（对应余影 ButtonPrompt）。"""
         return {
             "move": "WASD", "shoot": "左键", "reload": "R", "pickup": "E",
-            "rad": "Q", "kill": "左键", "boss": "左键", "exit": "E",
+            # 步骤 id 用 rad_go / boss_hit，旧键 rad / boss 保留兼容
+            "rad": "Q", "rad_go": "Q", "kill": "左键",
+            "boss": "左键", "boss_hit": "左键", "exit": "E",
         }.get(str(step_id), "")
 
     def finish_tutorial(self):
         """教学结束 → 清空背包、重置人物状态，正式进入管道入口。"""
         self.tutorial.stop()
         self.tutorial_mode = False
+        # 修复：教学结束时清空所有头顶提示，避免 tut_move/tut_boss 残留到正式关卡
+        if getattr(self, "player_tip", None) is not None:
+            self.player_tip.hide_all()
         # 清空背包（模拟里拿到的装备不带走）
         self.inventory.slots = [None] * self.inventory.capacity
         # 重置人物状态与临时效果（受伤 / 晕厥 / 射击硬直）
@@ -1776,6 +1783,12 @@ class GameManager:
                 if self.open_chat():
                     self.audio.play("ui_confirm")
                 continue
+            # 头顶提示的关闭箭头：点击后关提示并消费事件，不误触开枪
+            if (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
+                    and self.machine.current_name == GameState.PLAYING
+                    and self.player_tip.handle_click(event.pos)):
+                self.audio.play("ui_confirm")
+                continue
             consumed = self.machine.handle_event(event)
             if consumed:
                 continue
@@ -2177,7 +2190,12 @@ class GameManager:
         return sum(1 for p in ps if p.solved), len(ps)
 
     def exit_locked(self):
-        """当前区域存在未解机关时，前进出口锁闭。"""
+        """当前区域存在未解机关时，前进出口锁闭。
+
+        训练模拟舱例外：教学关的出口永远开放，避免机关状态异常把新手卡死。
+        """
+        if getattr(self, "tutorial_mode", False):
+            return False
         return any(not p.solved for p in self.puzzles.puzzles)
 
     # ------------------------------------------------------ 卡关提示（M6）
@@ -2848,13 +2866,17 @@ class GameManager:
                                 item.color, item.name, item.category)
                     self.items.append(drop)
         if enemy.type == "boss":
-            self.region_mgr.cleared_bosses.add(enemy.id)
+            # 训练模拟舱的演练 BOSS 不计入正式进度：否则会污染正式关的同 id Boss，
+            # 导致 turbine_hall 的 turbine_vine 永远不再刷新。
+            if not getattr(self, "tutorial_mode", False):
+                self.region_mgr.cleared_bosses.add(enemy.id)
             self.audio.play("impact")
             self.toast(f"击败 Boss：{enemy.name}！", 3.0)
             self._sync_audio_mood()   # Boss 已清 → BGM 回到区域氛围
-            # 任务信号：击败 Boss（M11）
-            self.quests.on_boss(enemy.id, self._on_quest_progress)
-            self._auto_save(f"击败 Boss · {enemy.name}")
+            # 任务信号：击败 Boss（M11）——训练关不计入正式任务
+            if not getattr(self, "tutorial_mode", False):
+                self.quests.on_boss(enemy.id, self._on_quest_progress)
+                self._auto_save(f"击败 Boss · {enemy.name}")
         else:
             self.toast(f"击杀 {enemy.name}")
 
