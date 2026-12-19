@@ -116,12 +116,29 @@ class TutorialSystem:
 
     # ------------------------------------------------------ 推进
     def advance(self, game):
+        """推进到下一步。
+
+        关键修复：头顶提示必须随步骤切换而清除。此前只 show 不 hide，
+        旧提示（move/shoot/boss_hit...）会一直堆在角色头顶不消失。
+        """
+        # 完成当前步骤 → 立刻隐藏它对应的头顶提示（若有）
+        prev = self.step
+        if prev is not None:
+            hide = getattr(game, "player_tip", None)
+            if hide is not None:
+                pid = str(prev.get("id", ""))
+                for cand in (pid, "tut_" + pid):
+                    hide.hide(cand)
         self.index += 1
         self.last_pos = None
         s = self.step
         if s is None:
             self._finish(game)
             return
+        # 进入新步骤前再清一次，避免卡片步骤残留的提示跨步显示
+        hide = getattr(game, "player_tip", None)
+        if hide is not None:
+            hide.hide_all()
         if s.get("mode") == "card":
             game.open_tutorial_card()
         else:
