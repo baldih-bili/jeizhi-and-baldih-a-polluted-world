@@ -181,7 +181,22 @@ class UIManager:
             boss_id = rm.current.get("boss")
             boss_txt = ""
             if boss_id:
-                boss_txt = "｜Boss 已清" if boss_id in rm.cleared_bosses else "｜Boss 未清"
+                if boss_id in rm.cleared_bosses:
+                    boss_txt = "｜Boss 已清"
+                else:
+                    # 找到存活的该 BOSS，给出方位与距离，避免「面板说有但找不到」
+                    live = [e for e in getattr(game, "enemies", [])
+                            if getattr(e, "type", "") == "boss" and not e.dead
+                            and getattr(e, "id", "") == boss_id]
+                    if live:
+                        b = live[0]
+                        dx, dy = b.x - game.player.x, b.y - game.player.y
+                        dist = (dx * dx + dy * dy) ** 0.5
+                        direction = ("北" if dy < -40 else "南" if dy > 40 else "")
+                        direction += ("西" if dx < -40 else "东" if dx > 40 else "")
+                        boss_txt = f"｜Boss {direction} {dist / 32:.0f}格" if direction else f"｜Boss 附近 {dist / 32:.0f}格"
+                    else:
+                        boss_txt = "｜Boss 未清（本区未找到）"
             surface.blit(self.font_small.render(
                 f"机关 {solved}/{total}{boss_txt}", True, (150, 165, 180)),
                 (20, gy + panel_h + 64))
@@ -234,6 +249,8 @@ class UIManager:
 
         # 临界阶段：屏幕下方常驻「去下水道」的逃生指引
         self._draw_escape_banner(surface, game)
+        # 紧急关机 / 引爆降温阶段：明确告诉玩家下一步做什么（此前主线没有指引）
+        self._draw_shutdown_guide(surface, game)
 
         # 新手教学：动作步骤提示条（暂停式说明卡由 TutorialCardState 绘制）
         self._draw_tutorial_hint(surface, game)
@@ -320,6 +337,34 @@ class UIManager:
                 f"泵 {pumps_on}/{len(r.pumps)} 运行 {r.pump_output():.0f}%", True, (130, 210, 240)),
                 (x + 158, y + 22))
         return h + 8
+
+    def _draw_shutdown_guide(self, surface, game):
+        """紧急关机 / 引爆降温阶段的下一步指引。
+
+        此前主线任务只写「完成反应堆关闭序列」，玩家不知道要先引爆控制棒切断热源，
+        在冷却液室开泵时温度仍上涨 → 以为卡关。这里直接告诉玩家流程。
+        """
+        r = getattr(game, "reactor", None)
+        if r is None or not getattr(r, "active", False):
+            return
+        phase = getattr(r, "phase", "normal")
+        txt = None
+        color = (255, 196, 120)
+        if phase == "emergency" and not getattr(r, "pl_destroyed", False):
+            txt = "护盾破裂 · 回反应堆核心室终端执行【引爆手续】切断热源（K 看状态）"
+        elif phase in ("blast", "emergency") and getattr(r, "pl_destroyed", False):
+            txt = "热源已切断 · 去冷却液室开泵 + 核心室散热，把温度压到安全线"
+        elif phase == "shutdown":
+            txt = "温度已到安全线 · 自动关机程序进行中"
+        if not txt:
+            return
+        img = self.font_small.render(txt, True, color)
+        rect = img.get_rect(center=(self.sw // 2, self.sh - 108))
+        pad = 10
+        bg = pygame.Surface((rect.width + pad * 2, rect.height + pad * 2), pygame.SRCALPHA)
+        bg.fill((12, 14, 18, 210))
+        surface.blit(bg, (rect.x - pad, rect.y - pad))
+        surface.blit(img, rect)
 
     def _draw_escape_banner(self, surface, game):
         """临界阶段的逃生指引：红底条 + 倒计时 + 目的地。"""
