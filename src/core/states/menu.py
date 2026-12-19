@@ -127,8 +127,9 @@ class MenuState(State):
         g.audio.play("ui_confirm")
         choice = self.options[self.index]
         if choice == "开始游戏":
-            # 新开一局先看开场演出（反应堆启动 → 玩家舱投放 → 入图）
-            g.start_new_game(intro=True)
+            # 先让玩家选择：进入引导关卡 / 跳过引导直接正式关卡
+            # （此前直接进教学，老玩家无法跳过；教学 BOSS 缺失还会卡死）
+            g.machine.change(GameState.TUTORIAL_CHOICE)
         elif choice == "继续（读档）":
             if g.save_system.has_any_save():
                 if not g.load_game():
