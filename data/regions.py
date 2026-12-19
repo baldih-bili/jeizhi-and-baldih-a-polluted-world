@@ -11,6 +11,10 @@ REGIONS = [
     # 正式进入实战（管道入口）时会清空背包、重置人物状态。
     {"id": "training_sim",    "name": "训练模拟舱",       "w": 44, "h": 26, "theme": [38, 56, 70],
      "radiation": "low",    "level": -1, "enemies": ["mutant_rat"],
+     # 修复：教学 boss_hit 步骤要求对 BOSS 造成 120 伤害，但此前本区域没有 boss 字段，
+     # _spawn_enemies 根本不会生成 BOSS，导致该步骤永远无法完成、教学卡死。
+     # 用血量最低的 turbine_vine 作演练对象（布局里已有 boss_spawn）。
+     "boss": "turbine_vine",
      "exit": "pipe_entrance", "tutorial": True},
     {"id": "pipe_entrance",   "name": "管道入口",         "w": 34, "h": 22, "theme": [40, 60, 70],
      "radiation": "safe",   "level": 0, "enemies": [], "exit": "coolant_channel"},
@@ -109,7 +113,8 @@ PUZZLE_PLAN = {
          "solution": {"switches": [0, 1, 1, 0]},
          "on_solve": {"open_region": "maintenance_tunnels"}},
     ],
-    # 8. 维修隧道网：主控室门禁密码盘（原关卡，需 A 级权限卡）
+    # 8. 维修隧道网：主控室门禁密码盘（v1.3 起只认密码，不再强制 A 级权限卡，
+    #    避免玩家在 substation 漏拿卡后到此无法回头、永久卡关）
     "maintenance_tunnels": [
         {"type": "keypad", "name": "主控室门禁密码盘", "difficulty": 3,
          "solution": {"code": [4, 1, 4, 7, 0, 9]},
