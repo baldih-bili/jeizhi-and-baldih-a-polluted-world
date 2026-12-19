@@ -402,22 +402,36 @@ class UIManager:
         # 名字
         name = self.font.render(boss.name, True, (255, 210, 200))
         surface.blit(name, name.get_rect(center=(self.sw // 2, by)))
-        # 阶段指示（小圆点）
+        # 阶段指示：大号阶段块 + 阶段转换时屏幕中央闪现提示
         phases = getattr(boss, "phases", []) or []
         if len(phases) > 1:
             py = by + 18
             total = len(phases)
-            gap = 14
+            gap = 22
+            phase_now = getattr(boss, "phase_index", 0)
             x0 = self.sw // 2 - (total - 1) * gap // 2
             for i in range(total):
                 cx = x0 + i * gap
-                active = i <= getattr(boss, "phase_index", 0)
+                active = i <= phase_now
                 col = (255, 90, 70) if active else (70, 60, 60)
-                pygame.draw.circle(surface, col, (cx, py), 4)
-                pygame.draw.circle(surface, (10, 10, 12), (cx, py), 4, 1)
+                pygame.draw.circle(surface, col, (cx, py), 7)
+                pygame.draw.circle(surface, (10, 10, 12), (cx, py), 7, 1)
+                if active:
+                    surf = self.font_small.render(str(i + 1), True, (255, 255, 255))
+                    surface.blit(surf, surf.get_rect(center=(cx, py)))
             surface.blit(self.font_small.render(
                 f"阶段 {getattr(boss, 'boss_phase', 1)}/{total}", True, (255, 200, 140)),
-                (x0 + total * gap + 4, py - 7))
+                (x0 + total * gap + 8, py - 7))
+            # 阶段刚转换（phase_banner>0）时在血条上方闪现大字，避免看不到 BOSS 头顶提示
+            if getattr(boss, "phase_banner", 0) > 0:
+                desc = phases[phase_now].get("desc", "") if phase_now < len(phases) else ""
+                txt = f"阶段 {phase_now + 1} · {desc}"
+                img = self.font.render(txt, True, (255, 180, 90))
+                rect = img.get_rect(center=(self.sw // 2, by + 58))
+                bg = pygame.Surface((rect.width + 24, rect.height + 12), pygame.SRCALPHA)
+                bg.fill((50, 20, 10, 220))
+                surface.blit(bg, (rect.x - 12, rect.y - 6))
+                surface.blit(img, rect)
 
         bar_y = by + (34 if len(phases) > 1 else 22)
         ratio = max(0.0, min(1.0, boss.health / max(1.0, boss.max_health)))
