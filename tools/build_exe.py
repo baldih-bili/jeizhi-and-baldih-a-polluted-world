@@ -13,7 +13,10 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = "RBMK显示屏"
+# 对外发行名：RBMK显示屏-临界值班-<对外版本>版.exe（如 -1.7版.exe）
+sys.path.insert(0, ROOT)
+from src.core.version import PUBLIC_VERSION
+NAME = f"RBMK显示屏-临界值班-{PUBLIC_VERSION}版"
 PROFILE = os.path.join(ROOT, "data", "player_profile.json")
 PROFILE_DEFAULT = '{"nickname": "", "last_room": "", "last_host": "", "created": 0}\n'
 
