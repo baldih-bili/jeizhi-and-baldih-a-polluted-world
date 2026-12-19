@@ -456,6 +456,7 @@ def build_region(region, seed=None, prev_id=None):
         "npc_spawns": npc_spawns,
         "reactor_terminal": reactor_terminal,
         "observation_window": reactor_layout["observation_window"] if reactor_layout else None,
+        "steel_door": reactor_layout.get("steel_door") if reactor_layout else None,
         "control_panel": (reactor_layout["control_panel"] if reactor_layout
                           else (coolant_layout["control_panel"] if coolant_layout else None)),
         "coolant_panel": coolant_layout["control_panel"] if coolant_layout else None,
@@ -633,12 +634,19 @@ def _apply_reactor_layout(region, rng, cols, rows, collision):
     panel_row = rows - 12                      # 控制面板物件排（行 32）
     panel_x1, panel_x2 = 9, cols - 6
 
+    # 防辐射钢门：观察窗中段 x=20~22 做成可按 E 开关的钢门。
+    # 关闭时与普通玻璃一样碰撞 True（挡人挡子弹），打开时置 False。
+    # 这样玩家不必绕到最右侧过道门 x=33~35，能直接穿过观察窗打核心室的 BOSS。
+    door_x1_s, door_x2_s = 20, 22
+    steel_door_cells = [(x, y) for y in (div1, div2)
+                        for x in range(door_x1_s, door_x2_s + 1)]
+
     window_cells, divider_cells, panel_cells = [], [], []
     for y in (div1, div2):
         for x in range(1, cols - 1):
             collision[y][x] = True
             if win_x1 <= x <= win_x2:
-                window_cells.append((x, y))     # 观察窗：玻璃
+                window_cells.append((x, y))     # 观察窗：玻璃（钢门格子也在其中）
             else:
                 divider_cells.append((x, y))    # 其余分隔墙：混凝土
         for x in range(door_x1, door_x2 + 1):
@@ -664,6 +672,13 @@ def _apply_reactor_layout(region, rng, cols, rows, collision):
         "control_panel": {"x1": panel_x1 * T, "x2": (panel_x2 + 1) * T,
                           "y1": (panel_row - 1) * T, "y2": (panel_row + 2) * T},
         "boss_spawn": (8 * T, 8 * T),
+        # 防辐射钢门：cells 为门占据的格子，cx/cy 为交互中心（像素），open=False 关闭
+        "steel_door": {
+            "cells": steel_door_cells,
+            "cx": (door_x1_s + door_x2_s + 1) / 2 * T,
+            "cy": (div2 + 0.5) * T,
+            "open": False,
+        },
         # 辐射：仅观察窗附近（strength 20/s，半径 150px 平滑衰减）
         # 贴近玻璃最危险；沿控制面板向后退，剂量迅速衰减
         "zones": [{"x": win_cx, "y": win_cy, "radius": 150.0, "strength": 20.0}],
