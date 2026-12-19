@@ -2115,6 +2115,19 @@ class GameManager:
                     if getattr(self.reactor, "pl_destroyed", False):
                         self.quests.on_flag("pl_destroyed", self._on_quest_progress)
 
+        # 熔毁兜底：临界倒计时归零却没触发演出（active 被关 / 界面冻结 / 标志残留等）
+        # 此前只靠 reactor.update 内部触发，某些状态下「临界 0s」会一直卡住不爆炸。
+        _r = self.reactor
+        if (getattr(_r, "phase", "") == "critical"
+                and getattr(_r, "critical_timer", 1.0) <= 0.0
+                and not getattr(self, "fled", False)
+                and self.machine.current_name not in (
+                    GameState.MELTDOWN_CINEMATIC, GameState.CRITICAL_CINEMATIC,
+                    GameState.ENDING)):
+            # 即使 _meltdown_done 残留 True 也要触发：当前不在演出状态就说明标志是错的
+            self._meltdown_done = False
+            self.on_reactor_meltdown()
+
         # 辐射转化器积累的增伤随时间衰减
         if self.rad_charge > 0:
             self.rad_charge = max(0.0, self.rad_charge - dt * 0.05)
