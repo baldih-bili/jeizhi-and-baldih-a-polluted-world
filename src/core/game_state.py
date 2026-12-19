@@ -19,6 +19,7 @@ class GameState(Enum):
     PDA = auto()         # 改装工作台 / PDA
     PUZZLE = auto()      # 机关解谜交互
     TUTORIAL = auto()    # 新手教学说明卡 / 序章剧情
+    TUTORIAL_CHOICE = auto()  # 开局选择：进入引导关卡 / 跳过引导直接正式关卡
     SETTINGS = auto()    # 设置界面（第三组）
     DEAD = auto()        # 死亡 / 晕厥倒地
     ENDING = auto()      # 结局
