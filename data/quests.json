@@ -15,7 +15,10 @@
         { "id": "kill_spore",      "text": "击败孢子母体",       "type": "boss",    "boss": "spore_mother" },
         { "id": "reach_ring",      "text": "抵达反应堆外围环廊", "type": "region",  "region": "reactor_ring" },
         { "id": "kill_behemoth",   "text": "击败辐射巨兽",       "type": "boss",    "boss": "radiation_behemoth" },
-        { "id": "shutdown_reactor","text": "完成反应堆关闭序列", "type": "reactor" }
+        { "id": "reach_core",      "text": "进入反应堆核心控制室", "type": "region",  "region": "reactor_core" },
+        { "id": "defuse_shield",   "text": "等待护盾归零 · 开启紧急关机窗口", "type": "flag", "flag": "phase_emergency" },
+        { "id": "detonate_pl",     "text": "在核心室终端执行引爆手续 · 切断热源", "type": "flag", "flag": "pl_destroyed" },
+        { "id": "shutdown_reactor","text": "开泵降温至安全线 · 完成关停", "type": "reactor" }
       ]
     },
     {
