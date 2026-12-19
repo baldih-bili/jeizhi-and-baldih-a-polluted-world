@@ -354,6 +354,12 @@ class GameManager:
         if region_id == (self.tutorial.region or "training_sim"):
             self.reactor.active = False
         self.scene.load_region_tilemap(rm.current)
+        # 防辐射钢门：每进入区域重置为关闭（tilemap 刚加载，门格子的碰撞是初始值）
+        self._steel_door = None
+        sd = rm.current.get("steel_door")
+        if sd:
+            self._steel_door = dict(sd)
+            self._steel_door["open"] = False
         # 相机边界随地图尺寸更新（小地图居中，大地图贴边不越界）
         ts = int(rm.current.get("tile_size", 32) or 32)
         self.camera.set_bounds(self.scene.cols * ts, self.scene.rows * ts)
@@ -653,6 +659,29 @@ class GameManager:
                 if not coll[ry][rx]:
                     return rx * TILE + TILE // 2, ry * TILE + TILE // 2
         return cols * TILE // 2, rows * TILE // 2
+
+    # ---------------------------------------------------------- 防辐射钢门
+    def _steel_door_in_range(self, max_dist=150.0):
+        """玩家是否靠近防辐射钢门（观察窗中段）。"""
+        sd = getattr(self, "_steel_door", None)
+        if not sd:
+            return False
+        return math.hypot(sd["cx"] - self.player.x,
+                          sd["cy"] - self.player.y) <= max_dist
+
+    def toggle_steel_door(self):
+        """按 E 开关防辐射钢门：开→门格子可通行且子弹可穿，关→挡住。"""
+        sd = getattr(self, "_steel_door", None)
+        if not sd:
+            return
+        sd["open"] = not sd["open"]
+        # 改 scene 的碰撞层（子弹与玩家共用这一层，一处改动两处生效）
+        coll = self.scene.collision_layer
+        for (x, y) in sd["cells"]:
+            if 0 <= y < len(coll) and 0 <= x < len(coll[y]):
+                coll[y][x] = not sd["open"]
+        self.audio.play("ui_confirm")
+        self.toast("防辐射钢门已" + ("开启 · 可通行" if sd["open"] else "关闭"), 2.0)
 
     @property
     def boss_defs(self):
@@ -2430,6 +2459,12 @@ class GameManager:
                 add("item", f"item:{id(it)}", math.hypot(it.x - px, it.y - py),
                     f"[E] 拾取 {it.name}", it)
 
+        # 3.5) 防辐射钢门（观察窗中段）——优先级高于观察窗，避免被"查看堆芯"盖住
+        if self._steel_door_in_range():
+            sd = self._steel_door
+            state = "开启" if sd["open"] else "关闭"
+            add("steel_door", "steel_door", 0.5, f"[E] 防辐射钢门 · {state}", sd)
+
         # 4) 反应堆：观察窗 / 控制面板 / 冷却液室面板
         if self._window_in_range():
             add("window", "window", 1.0, "[E] 观察窗 · 查看堆芯")
@@ -3110,6 +3145,9 @@ class GameManager:
         if kind == "item":
             self.pickup(obj)
             return
+        if kind == "steel_door":
+            self.toggle_steel_door()
+            return
         if kind == "window":
             self.open_reactor_panel()
             return
@@ -3638,6 +3676,8 @@ class GameManager:
         view.fill((16, 18, 22))
         self.scene.puzzles = self.puzzles.puzzles
         self.scene.draw(view, ox, oy)
+        # 防辐射钢门：叠加在观察窗中段，关闭=黄色斜纹，开启=绿色半透明
+        self._draw_steel_door(view, ox, oy)
         for item in self.items:
             item.draw(view, ox, oy)
         # 反应堆终端（M12）
@@ -3737,6 +3777,38 @@ class GameManager:
                                      (sx + math.cos(a1) * rad, sy + math.sin(a1) * rad), 1)
                 mark = get_font(11).render("辐射源", True, (120, 250, 215))
                 surface.blit(mark, mark.get_rect(center=(sx, sy - rad - 10)))
+
+    def _draw_steel_door(self, surface, ox, oy):
+        """防辐射钢门：在观察窗中段画门板。关闭=黄色斜纹，开启=绿色半透明。"""
+        sd = getattr(self, "_steel_door", None)
+        if not sd:
+            return
+        ts = int(self.region_mgr.current.get("tile_size", 32) or 32)
+        cells = sd["cells"]
+        if not cells:
+            return
+        xs = [c[0] for c in cells]
+        ys = [c[1] for c in cells]
+        left = min(xs) * ts - ox
+        top = min(ys) * ts - oy
+        w = (max(xs) - min(xs) + 1) * ts
+        h = (max(ys) - min(ys) + 1) * ts
+        opened = sd.get("open", False)
+        base = (60, 170, 90) if opened else (150, 120, 50)
+        line = (120, 240, 150) if opened else (255, 200, 80)
+        fill = (40, 120, 60, 90) if opened else (90, 70, 30, 200)
+        overlay = pygame.Surface((w, h), pygame.SRCALPHA)
+        overlay.fill(fill)
+        surface.blit(overlay, (left, top))
+        pygame.draw.rect(surface, line, (left, top, w, h), 2)
+        # 斜纹：关闭时更密（表示挡住），开启时稀疏（表示可通行）
+        gap = 10 if not opened else 20
+        for i in range(-h, w, gap):
+            pygame.draw.line(surface, line, (left + i, top + h),
+                             (left + i + h, top), 1)
+        from src.ui.fonts import get_font
+        t = get_font(12).render("钢门·" + ("开" if opened else "关"), True, line)
+        surface.blit(t, t.get_rect(center=(left + w // 2, top + h // 2)))
 
     def _draw_reactor_terminal(self, surface, term, ox, oy):
         from src.ui.fonts import get_font
