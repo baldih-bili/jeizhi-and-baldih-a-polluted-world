@@ -33,6 +33,12 @@ class PlayingState(State):
         if event.type != pygame.KEYDOWN:
             return False
 
+        # 多个可交互目标重合时，↑↓ 也能切换（此前只有滚轮能切，键盘按↓没反应）
+        if event.key in (pygame.K_DOWN, pygame.K_UP):
+            direction = 1 if event.key == pygame.K_DOWN else -1
+            if g.cycle_interact(direction):
+                return True
+
         if k.match(event, "pause"):
             if g.lan.in_game:
                 # 联机里不能暂停（会让队友看着你定住）：开一个不暂停世界的对局菜单
