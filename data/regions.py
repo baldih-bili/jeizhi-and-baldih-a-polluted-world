@@ -24,11 +24,15 @@ REGIONS = [
      "radiation": "low",    "level": 2, "enemies": ["mutant_rat", "ghoul_stalker"], "exit": "turbine_hall"},
     {"id": "turbine_hall",    "name": "涡轮机房",         "w": 60, "h": 46, "theme": [55, 62, 72],
      "radiation": "medium", "level": 3, "enemies": ["ghoul_stalker", "spore_lurker"],
+     # 修复：主线任务要求击败涡轮藤蔓，此前无区域配置 boss，实体从未生成
+     "boss": "turbine_vine",
      "exit": "substation"},
     {"id": "substation",      "name": "变电站",           "w": 38, "h": 28, "theme": [58, 58, 45],
      "radiation": "medium", "level": 4, "enemies": ["ghoul_stalker"], "exit": "greenhouse_dome"},
     {"id": "greenhouse_dome", "name": "温室穹顶",         "w": 54, "h": 42, "theme": [45, 70, 50],
      "radiation": "medium", "level": 5, "enemies": ["spore_lurker", "mutant_rat"],
+     # 修复：主线任务要求击败孢子母体
+     "boss": "spore_mother",
      "exit": "waste_storage"},
     {"id": "waste_storage",   "name": "核废料暂存库",     "w": 42, "h": 30, "theme": [70, 65, 35],
      "radiation": "high",   "level": 6, "enemies": ["ghoul_stalker", "mutant_rat"], "exit": "underground_lab"},
@@ -39,6 +43,8 @@ REGIONS = [
      "radiation": "high",   "level": 8, "enemies": ["mutant_rat", "ghoul_stalker"], "exit": "reactor_ring"},
     {"id": "reactor_ring",    "name": "反应堆外围环廊",   "w": 62, "h": 50, "theme": [65, 50, 40],
      "radiation": "extreme", "level": 9, "enemies": ["ghoul_stalker", "spore_lurker"],
+     # 修复：主线任务要求击败辐射巨兽
+     "boss": "radiation_behemoth",
      "exit": "control_rod_loop"},
     {"id": "control_rod_loop", "name": "控制棒冷却回路",  "w": 46, "h": 40, "theme": [70, 45, 45],
      "radiation": "extreme", "level": 10, "enemies": ["ghoul_stalker"],
