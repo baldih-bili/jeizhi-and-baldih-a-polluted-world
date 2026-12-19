@@ -159,6 +159,16 @@ class PuzzleState(State):
                     g.puzzles.solve_failure(p, g)
                     self._msg("回路未接通！")
         elif p.type == "keypad":
+            # 刷卡通关：剧情里 Echo-7 说过「门禁认卡不认人」。持有 A 级权限卡时
+            # 按 C 直接开门，避免玩家记错密码就卡死（密码仍是备用解法）。
+            if key == pygame.K_c:
+                if g.inventory.has("keycard_a"):
+                    g.puzzles.solve_success(p, g)
+                    self._msg("A 级权限卡验证通过 · 门禁已解除")
+                    g.machine.change(GameState.PLAYING)
+                else:
+                    self._msg("没有 A 级权限卡，可输入授权码开门")
+                return True
             if pygame.K_0 <= key <= pygame.K_9:
                 code = p.solution.get("code", [])
                 if len(p.input_code) < len(code):
@@ -752,9 +762,9 @@ class PuzzleState(State):
             pygame.draw.rect(surface, (90, 100, 110), (bx, by, 48, 40), 1)
             n = self.font_small.render(str(i), True, (210, 220, 230))
             surface.blit(n, n.get_rect(center=(bx + 24, by + 20)))
-        surface.blit(self.font_small.render(f"输入 {len(code)} 位授权码 | Enter 确认 | Backspace 删除",
+        surface.blit(self.font_small.render(f"输入 {len(code)} 位授权码 | Enter 确认 | Backspace 删除 | C 刷卡",
                                             True, (150, 160, 170)),
-                     (cx - 160, cy + 160))
+                     (cx - 170, cy + 160))
         if p.requires:
             item = self.game.inventory.item_defs.get(p.requires)
             name = item.name if item else p.requires
