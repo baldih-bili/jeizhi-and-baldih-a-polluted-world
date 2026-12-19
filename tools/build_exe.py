@@ -116,9 +116,11 @@ def main():
 
 
 def _run_pyinstaller():
-    exe = os.path.join(ROOT, ".venv", "Scripts", "pyinstaller.exe")
+    # 优先用当前解释器自带的 PyInstaller（sys.executable -m PyInstaller）。
+    # 本机没有 .venv，PATH 里的 python 也没装 PyInstaller，只有 Python314 有；
+    # 用 -m 方式可以让「用哪个 python 跑本脚本，就用哪个的 PyInstaller」。
     cmd = [
-        exe if os.path.exists(exe) else "pyinstaller",
+        sys.executable, "-m", "PyInstaller",
         "--noconfirm", "--clean", "--onefile", "--windowed",
         "--name", NAME,
         "--add-data", f"data{os.pathsep}data",
