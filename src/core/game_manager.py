@@ -2103,8 +2103,17 @@ class GameManager:
                 self.reactor._sync_audio(self)
                 self._update_blast_audio()
             else:
+                prev_phase = getattr(self.reactor, "phase", "normal")
                 self.reactor.update(dt, self)
                 self._update_blast_audio()
+                # 主线任务：把反应堆阶段变化转成 flag，任务日志才能显示
+                # 「等待护盾归零 / 执行引爆手续」这些关键步骤，玩家才知道下一步做什么。
+                now_phase = getattr(self.reactor, "phase", "normal")
+                if now_phase != prev_phase:
+                    if now_phase in ("emergency", "critical", "blast", "shutdown"):
+                        self.quests.on_flag("phase_emergency", self._on_quest_progress)
+                    if getattr(self.reactor, "pl_destroyed", False):
+                        self.quests.on_flag("pl_destroyed", self._on_quest_progress)
 
         # 辐射转化器积累的增伤随时间衰减
         if self.rad_charge > 0:
