@@ -158,6 +158,7 @@ class PlayerTipSystem:
         self.current_group = None
         self.tip_defs = {}
         self._seen = set()
+        self._hit_rects = []      # 本帧每条提示的 (tip_id, 关闭箭头矩形)，供点击检测
         self.load(config)
 
     def load(self, config):
@@ -228,6 +229,20 @@ class PlayerTipSystem:
     def hide_all(self):
         self.active.clear()
 
+    def handle_click(self, pos):
+        """点击跳动的关闭箭头 → 关掉该提示。返回是否命中。
+
+        没有点击处理时，hide_delay=0 的提示（如教学 act 提示）只能靠代码 hide，
+        玩家盯着看却无法手动关掉。这里给每条提示右下角一个可点的小箭头。
+        """
+        x, y = pos
+        for tid, rect in self._hit_rects:
+            r = pygame.Rect(rect)
+            if r.collidepoint((x, y)):
+                self.hide(tid)
+                return True
+        return False
+
     def has(self, tip_id):
         return any(b.id == tip_id for b in self.active)
 
@@ -247,6 +262,7 @@ class PlayerTipSystem:
     # -------------------------------------------------------------- 渲染
     def draw(self, view, cam_offset, player):
         """画所有活动提示。cam_offset=(ox,oy)；角色头顶由 head_offset 决定。"""
+        self._hit_rects = []
         if not self.active:
             return
         ox, oy = cam_offset
@@ -293,7 +309,20 @@ class PlayerTipSystem:
             # 按键提示（右上角小框）
             if key_icon:
                 surf.blit(key_icon, (w - key_icon.get_width() - 5, 3))
+            # 可点击关闭箭头：右下角，随年龄上下跳动，提示可手动关掉
+            arrow_w = 14
+            jump = int(math.sin(b.age * 4.0) * 2)   # 跳动 ±2px
+            arrow_rect = pygame.Rect(w - arrow_w - 2, h - 15 + jump, arrow_w, 14)
+            pygame.draw.polygon(
+                surf, (*self.ORANGE, a),
+                [(arrow_rect.left, arrow_rect.top),
+                 (arrow_rect.right, arrow_rect.top),
+                 (arrow_rect.centerx, arrow_rect.bottom)])
             view.blit(surf, (bx, by))
+            # 记录屏幕坐标供点击检测（含一个稍大的点击热区）
+            hit = pygame.Rect(bx + arrow_rect.left - 5, by + arrow_rect.top - 5,
+                              arrow_rect.width + 10, arrow_rect.height + 10)
+            self._hit_rects.append((b.id, hit))
 
     @staticmethod
     def _wrap(text, max_chars):
